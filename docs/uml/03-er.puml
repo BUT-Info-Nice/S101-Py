@@ -1,0 +1,134 @@
+@startuml 03-er
+title Modèle de données (ERD) — E.Carrechan
+
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam rectangle {
+  BackgroundColor #f8fafc
+  BorderColor #94a3b8
+}
+
+entity "Facture" as F {
+  * numero : varchar(64) UNIQUE
+  * date : date
+  * client : varchar(120)
+  * lignes : json
+  * sous_total_ht : decimal(10,2)
+  * tva : decimal(10,2)
+  * total_ttc : decimal(10,2)
+  * source_file : varchar(255)
+  * checksum : varchar(64) UNIQUE
+  * created_at : datetime
+  * synced_at : datetime?
+}
+
+entity "Rapport" as R {
+  * id : bigint PK
+  * type : enum(compta_jour, compta_sem, stock_jour, stock_sem)
+  * titre : varchar(200)
+  * periode : varchar(64)
+  * payload : json
+  * source_file : varchar(255)
+  * checksum : varchar(64) UNIQUE
+  * created_at : datetime
+}
+
+entity "SyncRun" as S {
+  * id : bigint PK
+  * started_at : datetime
+  * finished_at : datetime?
+  * status : enum(started, success, error)
+  * source : varchar(120)
+  * items_envoyes : int
+  * message : text
+  * details : json
+}
+
+entity "Client" as C {
+  * id : bigint PK
+  * code : varchar(32) UNIQUE
+  * raison_sociale : varchar(120)
+  * email : varchar(255)
+  * telephone : varchar(32)
+  * adresse : varchar(255)
+  * code_postal : varchar(16)
+  * ville : varchar(120)
+  * pays : varchar(64)
+  * actif : bool
+  * created_at : datetime
+}
+
+entity "Produit" as P {
+  * id : bigint PK
+  * reference : varchar(32) UNIQUE
+  * designation : varchar(255)
+  * categorie : varchar(64)
+  * prix_ht : decimal(10,2)
+  * unit_id : varchar(16)
+  * actif : bool
+  * created_at : datetime
+}
+
+entity "FactureLigne" as L {
+  * id : bigint PK
+  * facture : FK → Facture
+  * produit : FK → Produit (nullable)
+  * reference : varchar(32)
+  * designation : varchar(255)
+  * categorie : varchar(64)
+  * quantite : int
+  * prix_unitaire_ht : decimal(10,2)
+}
+
+entity "Caissier" as Ca {
+  * id : bigint PK
+  * nom : varchar(120) UNIQUE
+  * poste : varchar(64)
+  * actif : bool
+  * created_at : datetime
+}
+
+entity "Stock" as St {
+  * id : bigint PK
+  * produit : FK → Produit
+  * emplacement : varchar(64)
+  * quantite : int
+  * seuil_alerte : int
+  * updated_at : datetime
+}
+
+entity "MouvementStock" as Ms {
+  * id : bigint PK
+  * produit : FK → Produit
+  * type : enum(entree, sortie, ajustement)
+  * quantite : int
+  * date : date
+  * motif : varchar(255)
+  * reference : varchar(64)
+  * created_at : datetime
+}
+
+entity "JournalComptable" as J {
+  * id : bigint PK
+  * date : date
+  * type : enum(vente, achat, ajustement, avoir)
+  * libelle : varchar(255)
+  * categorie : varchar(64)
+  * debit : decimal(10,2)
+  * credit : decimal(10,2)
+  * reference : varchar(64)
+  * created_at : datetime
+}
+
+F ||--o{ L : "a des"
+P ||--o{ St : "a des stocks"
+P ||--o{ Ms : "a des mouvements"
+P ||--o{ L : "vient dans"
+C ||--o{ F : "est recalculé par"
+
+note right of F
+  Anti-doublon via checksum sha256
+  de la sérialisation canonique
+end note
+
+@enduml

@@ -1,0 +1,235 @@
+date,heure,caissier,client,reference,designation,categorie,quantite,prix_unitaire,montant_ttc
+2026-12-01,08:46,BENOÎT MASSON,Bousquet,ART-035,Crème solaire SPF50,Hygiène,4,8.40,40.32
+2026-12-01,08:47,HONORÉ TECHER,Duhamel Wagner SARL,ART-011,Dentifrice 75ml,Hygiène,4,3.50,16.80
+2026-12-01,08:59,AUDREY GODARD,Duhamel Wagner SARL,ART-031,Multiprise 6 prises,Assortiment,3,19.90,71.64
+2026-12-01,09:10,ALEX GODARD,Rey Bodin S.A.S.,ART-009,Huile d'olive 1L,Alimentation,3,8.90,32.04
+2026-12-01,09:38,CHRISTOPHE COLLIN,Vallet Guilbert S.A.S.,ART-033,Sac poussière,Entretien,2,7.10,17.04
+2026-12-01,09:42,CHRISTOPHE COLLIN,Rocher Briand SARL,ART-029,Set de clés 12,Assortiment,2,18.90,45.36
+2026-12-01,10:11,ÉRIC FAIVRE,Vasseur,ART-006,Pâtes 500g,Alimentation,4,2.20,10.56
+2026-12-01,10:11,HUGUES BAZIN,Maury S.A.R.L.,ART-004,Pain de mie,Alimentation,1,1.95,2.34
+2026-12-01,10:32,CHRISTOPHE COLLIN,Maury S.A.R.L.,ART-031,Multiprise 6 prises,Assortiment,2,19.90,47.76
+2026-12-01,11:01,AUDREY GODARD,Leleu Charpentier SA,ART-015,Papier toilette 3rl,Hygiène,1,4.60,5.52
+2026-12-01,11:23,HUGUES BAZIN,Ledoux Marques SA,ART-009,Huile d'olive 1L,Alimentation,3,8.90,32.04
+2026-12-01,11:26,HUGUES BAZIN,Guilbert S.A.,ART-030,Montre numérique,Assortiment,2,32.00,76.80
+2026-12-01,11:28,ANDRÉE ÉTIENNE,Laurent et Fils,ART-008,Beurre 250g,Alimentation,2,3.80,9.12
+2026-12-01,11:35,HONORÉ TECHER,David Gomes S.A.R.L.,ART-035,Crème solaire SPF50,Hygiène,1,8.40,10.08
+2026-12-01,12:18,ALEX GODARD,Maury S.A.R.L.,ART-008,Beurre 250g,Alimentation,1,3.80,4.56
+2026-12-01,12:19,PHILIPPE LENOIR,François,ART-039,Détergent 5L,Entretien,2,15.40,36.96
+2026-12-01,12:23,PHILIPPE LENOIR,Vallet Guilbert S.A.S.,ART-023,Clou 40mm (boîte),Bricolage,4,3.20,15.36
+2026-12-01,12:26,ALEX GODARD,Leconte Da Costa et Fils,ART-027,Chargeur USB-C,Assortiment,3,15.00,54.00
+2026-12-01,12:43,DANIELLE TEIXEIRA,Meunier,ART-020,Essuie-tout 3rl,Entretien,4,4.90,23.52
+2026-12-01,12:58,MATTHIEU DOS SANTOS,Ledoux Marques SA,ART-009,Huile d'olive 1L,Alimentation,2,8.90,21.36
+2026-12-01,13:00,HONORÉ TECHER,Maury S.A.R.L.,ART-028,Lampe liseuse,Assortiment,1,22.50,27.00
+2026-12-01,13:11,MATTHIEU DOS SANTOS,Joly Gallet SA,ART-014,Savon 3x250g,Hygiène,1,2.80,3.36
+2026-12-01,13:20,ALEX GODARD,Laurent et Fils,ART-011,Dentifrice 75ml,Hygiène,3,3.50,12.60
+2026-12-01,13:26,ANDRÉE ÉTIENNE,Pruvost,ART-019,Sac poubelle 30L,Entretien,3,3.40,12.24
+2026-12-01,13:55,ÉRIC FAIVRE,Moulin,ART-010,Café moulu 1kg,Alimentation,2,12.50,30.00
+2026-12-01,14:22,DANIELLE TEIXEIRA,Vallet Guilbert S.A.S.,ART-008,Beurre 250g,Alimentation,1,3.80,4.56
+2026-12-01,15:17,ANDRÉE ÉTIENNE,Regnier,ART-007,Spaghetti 500g,Alimentation,1,2.10,2.52
+2026-12-01,15:20,MATTHIEU DOS SANTOS,François,ART-012,Shampooing 400ml,Hygiène,3,5.40,19.44
+2026-12-01,15:45,HUGUES BAZIN,Gillet SA,ART-032,Batterie 10Ah,Bricolage,4,64.00,307.20
+2026-12-01,16:03,CHANTAL EVRARD,Raynaud et Fils,ART-003,Jus d'orange 1.5L,Alimentation,1,3.10,3.72
+2026-12-01,16:37,AUDREY GODARD,Ledoux Marques SA,ART-022,Vis 4x40 (boîte),Bricolage,3,2.40,8.64
+2026-12-01,16:47,CHANTAL EVRARD,Duhamel Wagner SARL,ART-015,Papier toilette 3rl,Hygiène,3,4.60,16.56
+2026-12-01,16:51,CHRISTOPHE COLLIN,Pinto Gillet SARL,ART-038,Purée de noisette,Alimentation,3,7.50,27.00
+2026-12-01,17:28,HONORÉ TECHER,Hoareau SA,ART-027,Chargeur USB-C,Assortiment,4,15.00,72.00
+2026-12-01,17:59,BENOÎT MASSON,Joly Gallet SA,ART-017,Eau de javel 1L,Entretien,2,1.80,4.32
+2026-12-01,18:41,CHRISTOPHE COLLIN,Monnier,ART-006,Pâtes 500g,Alimentation,4,2.20,10.56
+2026-12-01,18:44,ANDRÉE ÉTIENNE,Bègue Didier S.A.R.L.,ART-039,Détergent 5L,Entretien,1,15.40,18.48
+2026-12-01,18:44,ANDRÉE ÉTIENNE,Pottier Germain SA,ART-021,Pilules lave-vaisselle,Entretien,3,6.80,24.48
+2026-12-01,19:19,MATTHIEU DOS SANTOS,Guilbert S.A.,ART-037,Miel 500g,Alimentation,1,6.80,8.16
+2026-12-01,19:24,BENOÎT MASSON,Joubert Chauveau S.A.,ART-017,Eau de javel 1L,Entretien,2,1.80,4.32
+2026-12-02,08:09,BENOÎT MASSON,Gillet SA,ART-015,Papier toilette 3rl,Hygiène,4,4.60,22.08
+2026-12-02,08:13,HUGUES BAZIN,Bègue Didier S.A.R.L.,ART-008,Beurre 250g,Alimentation,4,3.80,18.24
+2026-12-02,08:28,ÉRIC FAIVRE,Monnier,ART-012,Shampooing 400ml,Hygiène,4,5.40,25.92
+2026-12-02,08:28,BENOÎT MASSON,François,ART-030,Montre numérique,Assortiment,2,32.00,76.80
+2026-12-02,08:31,ALEX GODARD,Gillet SA,ART-026,Niveau à bulles 60cm,Bricolage,3,14.50,52.20
+2026-12-02,08:37,CHRISTOPHE COLLIN,Verdier,ART-037,Miel 500g,Alimentation,3,6.80,24.48
+2026-12-02,08:47,AUDREY GODARD,Rocher Briand SARL,ART-029,Set de clés 12,Assortiment,3,18.90,68.04
+2026-12-02,09:04,BENOÎT MASSON,Bertrand,ART-012,Shampooing 400ml,Hygiène,4,5.40,25.92
+2026-12-02,10:19,CHRISTOPHE COLLIN,Monnier,ART-031,Multiprise 6 prises,Assortiment,4,19.90,95.52
+2026-12-02,10:55,ÉRIC FAIVRE,Joly,ART-016,Lessive 2kg,Entretien,3,8.20,29.52
+2026-12-02,11:07,CHANTAL EVRARD,Leconte Da Costa et Fils,ART-034,Eponge magique,Entretien,4,3.20,15.36
+2026-12-02,11:07,DANIELLE TEIXEIRA,Meunier,ART-012,Shampooing 400ml,Hygiène,4,5.40,25.92
+2026-12-02,12:01,PHILIPPE LENOIR,Maury S.A.R.L.,ART-028,Lampe liseuse,Assortiment,1,22.50,27.00
+2026-12-02,12:09,PHILIPPE LENOIR,Moulin,ART-019,Sac poubelle 30L,Entretien,1,3.40,4.08
+2026-12-02,12:47,BENOÎT MASSON,Rey Bodin S.A.S.,ART-006,Pâtes 500g,Alimentation,1,2.20,2.64
+2026-12-02,13:06,HONORÉ TECHER,Guillon,ART-006,Pâtes 500g,Alimentation,3,2.20,7.92
+2026-12-02,13:12,DANIELLE TEIXEIRA,Rey Bodin S.A.S.,ART-012,Shampooing 400ml,Hygiène,2,5.40,12.96
+2026-12-02,14:43,HUGUES BAZIN,Duhamel Wagner SARL,ART-015,Papier toilette 3rl,Hygiène,1,4.60,5.52
+2026-12-02,16:25,ÉRIC FAIVRE,Bègue Didier S.A.R.L.,ART-009,Huile d'olive 1L,Alimentation,2,8.90,21.36
+2026-12-02,16:25,PHILIPPE LENOIR,Ledoux Marques SA,ART-001,Lait 1L,Alimentation,4,1.20,5.76
+2026-12-02,16:33,HUGUES BAZIN,Rey Bodin S.A.S.,ART-038,Purée de noisette,Alimentation,1,7.50,9.00
+2026-12-02,16:43,DANIELLE TEIXEIRA,Leleu Charpentier SA,ART-009,Huile d'olive 1L,Alimentation,4,8.90,42.72
+2026-12-02,16:51,PHILIPPE LENOIR,Pruvost,ART-019,Sac poubelle 30L,Entretien,4,3.40,16.32
+2026-12-02,17:05,HUGUES BAZIN,Vasseur,ART-003,Jus d'orange 1.5L,Alimentation,1,3.10,3.72
+2026-12-02,17:27,CHRISTOPHE COLLIN,Fischer Muller SA,ART-005,Riz 1kg,Alimentation,1,4.50,5.40
+2026-12-02,18:07,HONORÉ TECHER,Vallet Guilbert S.A.S.,ART-023,Clou 40mm (boîte),Bricolage,2,3.20,7.68
+2026-12-02,18:21,CHANTAL EVRARD,Guillon,ART-018,Vinaigre blanc 1L,Entretien,4,2.30,11.04
+2026-12-02,18:32,ANDRÉE ÉTIENNE,Meyer,ART-029,Set de clés 12,Assortiment,4,18.90,90.72
+2026-12-02,18:35,ÉRIC FAIVRE,Vasseur,ART-038,Purée de noisette,Alimentation,3,7.50,27.00
+2026-12-02,18:56,HONORÉ TECHER,Bousquet,ART-031,Multiprise 6 prises,Assortiment,1,19.90,23.88
+2026-12-02,19:23,CHRISTOPHE COLLIN,Goncalves,ART-009,Huile d'olive 1L,Alimentation,1,8.90,10.68
+2026-12-03,08:50,CHANTAL EVRARD,Guilbert S.A.,ART-035,Crème solaire SPF50,Hygiène,1,8.40,10.08
+2026-12-03,09:00,HUGUES BAZIN,Goncalves,ART-015,Papier toilette 3rl,Hygiène,2,4.60,11.04
+2026-12-03,09:31,HONORÉ TECHER,Barre,ART-022,Vis 4x40 (boîte),Bricolage,4,2.40,11.52
+2026-12-03,09:35,ALEX GODARD,Raynaud et Fils,ART-005,Riz 1kg,Alimentation,2,4.50,10.80
+2026-12-03,09:43,PHILIPPE LENOIR,François,ART-027,Chargeur USB-C,Assortiment,3,15.00,54.00
+2026-12-03,10:17,ÉRIC FAIVRE,Regnier,ART-026,Niveau à bulles 60cm,Bricolage,1,14.50,17.40
+2026-12-03,10:20,BENOÎT MASSON,Joly Gallet SA,ART-017,Eau de javel 1L,Entretien,1,1.80,2.16
+2026-12-03,10:26,HONORÉ TECHER,Verdier,ART-027,Chargeur USB-C,Assortiment,3,15.00,54.00
+2026-12-03,10:29,HONORÉ TECHER,Leconte Da Costa et Fils,ART-001,Lait 1L,Alimentation,2,1.20,2.88
+2026-12-03,11:13,AUDREY GODARD,Fischer Muller SA,ART-019,Sac poubelle 30L,Entretien,1,3.40,4.08
+2026-12-03,11:39,CHRISTOPHE COLLIN,Meyer,ART-005,Riz 1kg,Alimentation,3,4.50,16.20
+2026-12-03,11:43,PHILIPPE LENOIR,Guillon,ART-002,Porridge 500g,Alimentation,1,2.50,3.00
+2026-12-03,13:49,HUGUES BAZIN,Raynaud et Fils,ART-021,Pilules lave-vaisselle,Entretien,3,6.80,24.48
+2026-12-03,13:52,HUGUES BAZIN,Duhamel Wagner SARL,ART-020,Essuie-tout 3rl,Entretien,3,4.90,17.64
+2026-12-03,14:41,CHRISTOPHE COLLIN,Moulin,ART-003,Jus d'orange 1.5L,Alimentation,1,3.10,3.72
+2026-12-03,15:06,BENOÎT MASSON,Moulin,ART-029,Set de clés 12,Assortiment,2,18.90,45.36
+2026-12-03,16:03,MATTHIEU DOS SANTOS,Ledoux Marques SA,ART-015,Papier toilette 3rl,Hygiène,2,4.60,11.04
+2026-12-03,16:16,HONORÉ TECHER,François,ART-030,Montre numérique,Assortiment,4,32.00,153.60
+2026-12-03,16:20,HONORÉ TECHER,Joubert Chauveau S.A.,ART-005,Riz 1kg,Alimentation,3,4.50,16.20
+2026-12-03,16:34,HONORÉ TECHER,David Gomes S.A.R.L.,ART-040,Câble HDMI 2m,Assortiment,4,9.90,47.52
+2026-12-03,17:21,BENOÎT MASSON,Monnier,ART-002,Porridge 500g,Alimentation,1,2.50,3.00
+2026-12-03,17:57,ÉRIC FAIVRE,Joly,ART-015,Papier toilette 3rl,Hygiène,4,4.60,22.08
+2026-12-03,18:42,HONORÉ TECHER,Guillon,ART-028,Lampe liseuse,Assortiment,3,22.50,81.00
+2026-12-03,19:44,PHILIPPE LENOIR,Martinez SA,ART-039,Détergent 5L,Entretien,3,15.40,55.44
+2026-12-04,08:13,MATTHIEU DOS SANTOS,Hoareau SA,ART-025,Perceuse sans fil,Bricolage,2,95.00,228.00
+2026-12-04,10:05,ALEX GODARD,Bertrand,ART-017,Eau de javel 1L,Entretien,1,1.80,2.16
+2026-12-04,10:32,ALEX GODARD,Hoareau SA,ART-027,Chargeur USB-C,Assortiment,3,15.00,54.00
+2026-12-04,11:00,CHANTAL EVRARD,Roussel Gillet SARL,ART-034,Eponge magique,Entretien,1,3.20,3.84
+2026-12-04,11:17,DANIELLE TEIXEIRA,Monnier,ART-001,Lait 1L,Alimentation,1,1.20,1.44
+2026-12-04,11:46,ALEX GODARD,Verdier,ART-005,Riz 1kg,Alimentation,3,4.50,16.20
+2026-12-04,12:16,CHANTAL EVRARD,Letellier,ART-032,Batterie 10Ah,Bricolage,3,64.00,230.40
+2026-12-04,12:36,CHRISTOPHE COLLIN,Pruvost,ART-040,Câble HDMI 2m,Assortiment,4,9.90,47.52
+2026-12-04,12:43,CHANTAL EVRARD,Laurent et Fils,ART-012,Shampooing 400ml,Hygiène,2,5.40,12.96
+2026-12-04,13:02,AUDREY GODARD,Letellier,ART-021,Pilules lave-vaisselle,Entretien,4,6.80,32.64
+2026-12-04,13:07,HUGUES BAZIN,Monnier,ART-013,Gel douche 500ml,Hygiène,2,4.20,10.08
+2026-12-04,13:33,ALEX GODARD,Bègue Didier S.A.R.L.,ART-040,Câble HDMI 2m,Assortiment,1,9.90,11.88
+2026-12-04,13:38,ALEX GODARD,Techer,ART-018,Vinaigre blanc 1L,Entretien,1,2.30,2.76
+2026-12-04,14:40,BENOÎT MASSON,Rocher Briand SARL,ART-002,Porridge 500g,Alimentation,3,2.50,9.00
+2026-12-04,14:40,MATTHIEU DOS SANTOS,Meunier,ART-002,Porridge 500g,Alimentation,4,2.50,12.00
+2026-12-04,14:47,ALEX GODARD,Gillet SA,ART-030,Montre numérique,Assortiment,4,32.00,153.60
+2026-12-04,14:59,CHRISTOPHE COLLIN,Guillon,ART-009,Huile d'olive 1L,Alimentation,2,8.90,21.36
+2026-12-04,15:11,CHANTAL EVRARD,Raynaud et Fils,ART-029,Set de clés 12,Assortiment,1,18.90,22.68
+2026-12-04,15:49,ÉRIC FAIVRE,Barre,ART-009,Huile d'olive 1L,Alimentation,4,8.90,42.72
+2026-12-04,16:10,ÉRIC FAIVRE,Rocher Briand SARL,ART-003,Jus d'orange 1.5L,Alimentation,1,3.10,3.72
+2026-12-04,16:19,ANDRÉE ÉTIENNE,François,ART-028,Lampe liseuse,Assortiment,3,22.50,81.00
+2026-12-04,16:36,ALEX GODARD,Rocher Briand SARL,ART-011,Dentifrice 75ml,Hygiène,4,3.50,16.80
+2026-12-04,17:18,HONORÉ TECHER,Letellier,ART-019,Sac poubelle 30L,Entretien,1,3.40,4.08
+2026-12-04,18:16,ALEX GODARD,Leconte Da Costa et Fils,ART-020,Essuie-tout 3rl,Entretien,3,4.90,17.64
+2026-12-04,18:27,HUGUES BAZIN,David Gomes S.A.R.L.,ART-009,Huile d'olive 1L,Alimentation,4,8.90,42.72
+2026-12-04,19:12,CHRISTOPHE COLLIN,Laurent et Fils,ART-002,Porridge 500g,Alimentation,3,2.50,9.00
+2026-12-04,19:31,CHRISTOPHE COLLIN,Vasseur,ART-029,Set de clés 12,Assortiment,3,18.90,68.04
+2026-12-05,08:14,MATTHIEU DOS SANTOS,Regnier,ART-038,Purée de noisette,Alimentation,4,7.50,36.00
+2026-12-05,08:18,AUDREY GODARD,Rey Bodin S.A.S.,ART-008,Beurre 250g,Alimentation,3,3.80,13.68
+2026-12-05,08:52,ALEX GODARD,Letellier,ART-016,Lessive 2kg,Entretien,3,8.20,29.52
+2026-12-05,08:54,HUGUES BAZIN,Regnier,ART-029,Set de clés 12,Assortiment,3,18.90,68.04
+2026-12-05,08:59,ANDRÉE ÉTIENNE,Roussel Gillet SARL,ART-022,Vis 4x40 (boîte),Bricolage,2,2.40,5.76
+2026-12-05,09:00,CHRISTOPHE COLLIN,Joly Gallet SA,ART-035,Crème solaire SPF50,Hygiène,3,8.40,30.24
+2026-12-05,09:47,MATTHIEU DOS SANTOS,Joly Gallet SA,ART-009,Huile d'olive 1L,Alimentation,4,8.90,42.72
+2026-12-05,10:12,PHILIPPE LENOIR,Leconte Da Costa et Fils,ART-006,Pâtes 500g,Alimentation,3,2.20,7.92
+2026-12-05,10:34,ANDRÉE ÉTIENNE,Guilbert S.A.,ART-019,Sac poubelle 30L,Entretien,4,3.40,16.32
+2026-12-05,10:53,CHRISTOPHE COLLIN,Roussel Gillet SARL,ART-028,Lampe liseuse,Assortiment,2,22.50,54.00
+2026-12-05,11:58,HONORÉ TECHER,Joubert Chauveau S.A.,ART-034,Eponge magique,Entretien,3,3.20,11.52
+2026-12-05,12:00,MATTHIEU DOS SANTOS,Fischer Muller SA,ART-025,Perceuse sans fil,Bricolage,3,95.00,342.00
+2026-12-05,12:02,MATTHIEU DOS SANTOS,Rocher Briand SARL,ART-020,Essuie-tout 3rl,Entretien,2,4.90,11.76
+2026-12-05,12:13,ANDRÉE ÉTIENNE,Fischer Muller SA,ART-037,Miel 500g,Alimentation,2,6.80,16.32
+2026-12-05,12:17,ÉRIC FAIVRE,Bègue Didier S.A.R.L.,ART-013,Gel douche 500ml,Hygiène,1,4.20,5.04
+2026-12-05,12:38,CHRISTOPHE COLLIN,Techer,ART-019,Sac poubelle 30L,Entretien,1,3.40,4.08
+2026-12-05,12:49,ÉRIC FAIVRE,Meyer,ART-025,Perceuse sans fil,Bricolage,2,95.00,228.00
+2026-12-05,13:00,ALEX GODARD,Vallet Guilbert S.A.S.,ART-040,Câble HDMI 2m,Assortiment,3,9.90,35.64
+2026-12-05,13:41,ÉRIC FAIVRE,Rocher Briand SARL,ART-036,Huile essentielle,Hygiène,2,12.90,30.96
+2026-12-05,13:53,DANIELLE TEIXEIRA,Pottier Germain SA,ART-021,Pilules lave-vaisselle,Entretien,1,6.80,8.16
+2026-12-05,14:44,CHANTAL EVRARD,Bertrand,ART-006,Pâtes 500g,Alimentation,3,2.20,7.92
+2026-12-05,14:52,ÉRIC FAIVRE,Letellier,ART-006,Pâtes 500g,Alimentation,1,2.20,2.64
+2026-12-05,15:09,ALEX GODARD,Meunier,ART-015,Papier toilette 3rl,Hygiène,2,4.60,11.04
+2026-12-05,15:50,HUGUES BAZIN,Fischer Muller SA,ART-040,Câble HDMI 2m,Assortiment,3,9.90,35.64
+2026-12-05,15:56,HONORÉ TECHER,Monnier,ART-019,Sac poubelle 30L,Entretien,3,3.40,12.24
+2026-12-05,16:15,HONORÉ TECHER,Fischer Muller SA,ART-021,Pilules lave-vaisselle,Entretien,1,6.80,8.16
+2026-12-05,16:31,ANDRÉE ÉTIENNE,Laurent et Fils,ART-033,Sac poussière,Entretien,2,7.10,17.04
+2026-12-05,16:41,HONORÉ TECHER,Rey Bodin S.A.S.,ART-032,Batterie 10Ah,Bricolage,2,64.00,153.60
+2026-12-05,16:44,HONORÉ TECHER,Robert,ART-029,Set de clés 12,Assortiment,2,18.90,45.36
+2026-12-05,16:53,ANDRÉE ÉTIENNE,Hoareau SA,ART-013,Gel douche 500ml,Hygiène,4,4.20,20.16
+2026-12-05,16:57,CHRISTOPHE COLLIN,Gillet SA,ART-003,Jus d'orange 1.5L,Alimentation,2,3.10,7.44
+2026-12-05,17:18,CHRISTOPHE COLLIN,Raynaud et Fils,ART-003,Jus d'orange 1.5L,Alimentation,4,3.10,14.88
+2026-12-05,18:10,PHILIPPE LENOIR,Monnier,ART-022,Vis 4x40 (boîte),Bricolage,1,2.40,2.88
+2026-12-05,18:22,BENOÎT MASSON,Fischer Muller SA,ART-005,Riz 1kg,Alimentation,3,4.50,16.20
+2026-12-05,18:25,ALEX GODARD,Pottier Germain SA,ART-030,Montre numérique,Assortiment,4,32.00,153.60
+2026-12-05,18:43,AUDREY GODARD,Gillet SA,ART-016,Lessive 2kg,Entretien,4,8.20,39.36
+2026-12-05,18:59,CHANTAL EVRARD,Leleu Charpentier SA,ART-012,Shampooing 400ml,Hygiène,1,5.40,6.48
+2026-12-05,19:05,ANDRÉE ÉTIENNE,Gillet SA,ART-010,Café moulu 1kg,Alimentation,4,12.50,60.00
+2026-12-05,19:34,DANIELLE TEIXEIRA,Rey Bodin S.A.S.,ART-033,Sac poussière,Entretien,4,7.10,34.08
+2026-12-06,08:05,ANDRÉE ÉTIENNE,Leleu Charpentier SA,ART-032,Batterie 10Ah,Bricolage,3,64.00,230.40
+2026-12-06,08:37,BENOÎT MASSON,Verdier,ART-005,Riz 1kg,Alimentation,3,4.50,16.20
+2026-12-06,08:42,AUDREY GODARD,Gillet SA,ART-025,Perceuse sans fil,Bricolage,1,95.00,114.00
+2026-12-06,09:24,PHILIPPE LENOIR,Hoareau SA,ART-024,Scie circulaire,Bricolage,3,89.00,320.40
+2026-12-06,09:25,HONORÉ TECHER,Maury S.A.R.L.,ART-012,Shampooing 400ml,Hygiène,2,5.40,12.96
+2026-12-06,09:30,ÉRIC FAIVRE,François,ART-005,Riz 1kg,Alimentation,3,4.50,16.20
+2026-12-06,09:36,ÉRIC FAIVRE,Verdier,ART-015,Papier toilette 3rl,Hygiène,3,4.60,16.56
+2026-12-06,09:47,ANDRÉE ÉTIENNE,Laurent et Fils,ART-001,Lait 1L,Alimentation,3,1.20,4.32
+2026-12-06,09:58,ANDRÉE ÉTIENNE,Regnier,ART-006,Pâtes 500g,Alimentation,2,2.20,5.28
+2026-12-06,10:00,HUGUES BAZIN,Joubert Chauveau S.A.,ART-036,Huile essentielle,Hygiène,2,12.90,30.96
+2026-12-06,10:29,ÉRIC FAIVRE,Letellier,ART-014,Savon 3x250g,Hygiène,1,2.80,3.36
+2026-12-06,10:34,BENOÎT MASSON,Robert,ART-037,Miel 500g,Alimentation,3,6.80,24.48
+2026-12-06,10:35,AUDREY GODARD,Goncalves,ART-038,Purée de noisette,Alimentation,4,7.50,36.00
+2026-12-06,10:40,MATTHIEU DOS SANTOS,Guilbert S.A.,ART-032,Batterie 10Ah,Bricolage,3,64.00,230.40
+2026-12-06,11:20,BENOÎT MASSON,Regnier,ART-038,Purée de noisette,Alimentation,2,7.50,18.00
+2026-12-06,11:24,DANIELLE TEIXEIRA,Bègue Didier S.A.R.L.,ART-034,Eponge magique,Entretien,4,3.20,15.36
+2026-12-06,11:28,DANIELLE TEIXEIRA,Guillon,ART-040,Câble HDMI 2m,Assortiment,3,9.90,35.64
+2026-12-06,11:53,ÉRIC FAIVRE,David Gomes S.A.R.L.,ART-028,Lampe liseuse,Assortiment,2,22.50,54.00
+2026-12-06,12:17,ALEX GODARD,Techer,ART-039,Détergent 5L,Entretien,1,15.40,18.48
+2026-12-06,12:20,DANIELLE TEIXEIRA,Vallet Guilbert S.A.S.,ART-038,Purée de noisette,Alimentation,4,7.50,36.00
+2026-12-06,12:26,PHILIPPE LENOIR,Laurent et Fils,ART-011,Dentifrice 75ml,Hygiène,2,3.50,8.40
+2026-12-06,12:28,BENOÎT MASSON,Guilbert S.A.,ART-001,Lait 1L,Alimentation,4,1.20,5.76
+2026-12-06,13:23,PHILIPPE LENOIR,Rocher Briand SARL,ART-032,Batterie 10Ah,Bricolage,3,64.00,230.40
+2026-12-06,13:47,PHILIPPE LENOIR,Joly Gallet SA,ART-039,Détergent 5L,Entretien,3,15.40,55.44
+2026-12-06,13:53,AUDREY GODARD,Bertrand,ART-005,Riz 1kg,Alimentation,1,4.50,5.40
+2026-12-06,14:29,HUGUES BAZIN,Meunier,ART-012,Shampooing 400ml,Hygiène,4,5.40,25.92
+2026-12-06,15:06,HUGUES BAZIN,Regnier,ART-014,Savon 3x250g,Hygiène,3,2.80,10.08
+2026-12-06,15:17,ALEX GODARD,Joly,ART-006,Pâtes 500g,Alimentation,2,2.20,5.28
+2026-12-06,15:39,BENOÎT MASSON,Pruvost,ART-036,Huile essentielle,Hygiène,3,12.90,46.44
+2026-12-06,15:40,ÉRIC FAIVRE,Maury S.A.R.L.,ART-038,Purée de noisette,Alimentation,4,7.50,36.00
+2026-12-06,15:55,ÉRIC FAIVRE,Raynaud et Fils,ART-008,Beurre 250g,Alimentation,3,3.80,13.68
+2026-12-06,16:15,AUDREY GODARD,Regnier,ART-029,Set de clés 12,Assortiment,2,18.90,45.36
+2026-12-06,16:32,HUGUES BAZIN,Techer,ART-004,Pain de mie,Alimentation,1,1.95,2.34
+2026-12-06,16:36,ANDRÉE ÉTIENNE,Fischer Muller SA,ART-001,Lait 1L,Alimentation,4,1.20,5.76
+2026-12-06,16:42,MATTHIEU DOS SANTOS,Regnier,ART-024,Scie circulaire,Bricolage,2,89.00,213.60
+2026-12-06,16:47,BENOÎT MASSON,Techer,ART-028,Lampe liseuse,Assortiment,4,22.50,108.00
+2026-12-06,17:37,HUGUES BAZIN,Regnier,ART-019,Sac poubelle 30L,Entretien,4,3.40,16.32
+2026-12-06,17:59,ALEX GODARD,Duhamel Wagner SARL,ART-011,Dentifrice 75ml,Hygiène,4,3.50,16.80
+2026-12-06,18:48,CHRISTOPHE COLLIN,Rey Bodin S.A.S.,ART-034,Eponge magique,Entretien,1,3.20,3.84
+2026-12-06,19:24,MATTHIEU DOS SANTOS,Roussel Gillet SARL,ART-014,Savon 3x250g,Hygiène,3,2.80,10.08
+2026-12-06,19:27,PHILIPPE LENOIR,Joly,ART-020,Essuie-tout 3rl,Entretien,1,4.90,5.88
+2026-12-06,19:39,ANDRÉE ÉTIENNE,Barre,ART-016,Lessive 2kg,Entretien,4,8.20,39.36
+2026-12-06,19:53,ÉRIC FAIVRE,Hoareau SA,ART-033,Sac poussière,Entretien,4,7.10,34.08
+2026-12-07,08:07,MATTHIEU DOS SANTOS,Monnier,ART-006,Pâtes 500g,Alimentation,3,2.20,7.92
+2026-12-07,08:19,ANDRÉE ÉTIENNE,Regnier,ART-028,Lampe liseuse,Assortiment,2,22.50,54.00
+2026-12-07,08:38,ALEX GODARD,Leconte Da Costa et Fils,ART-013,Gel douche 500ml,Hygiène,3,4.20,15.12
+2026-12-07,08:44,PHILIPPE LENOIR,Pinto Gillet SARL,ART-018,Vinaigre blanc 1L,Entretien,3,2.30,8.28
+2026-12-07,08:45,ANDRÉE ÉTIENNE,Leleu Charpentier SA,ART-029,Set de clés 12,Assortiment,2,18.90,45.36
+2026-12-07,09:01,MATTHIEU DOS SANTOS,Ledoux Marques SA,ART-030,Montre numérique,Assortiment,1,32.00,38.40
+2026-12-07,09:03,BENOÎT MASSON,Regnier,ART-008,Beurre 250g,Alimentation,3,3.80,13.68
+2026-12-07,09:21,HUGUES BAZIN,Vallet Guilbert S.A.S.,ART-021,Pilules lave-vaisselle,Entretien,1,6.80,8.16
+2026-12-07,09:23,CHRISTOPHE COLLIN,François,ART-039,Détergent 5L,Entretien,4,15.40,73.92
+2026-12-07,10:23,BENOÎT MASSON,Martinez SA,ART-012,Shampooing 400ml,Hygiène,1,5.40,6.48
+2026-12-07,10:45,PHILIPPE LENOIR,Barre,ART-003,Jus d'orange 1.5L,Alimentation,1,3.10,3.72
+2026-12-07,10:52,MATTHIEU DOS SANTOS,Pottier Germain SA,ART-039,Détergent 5L,Entretien,3,15.40,55.44
+2026-12-07,11:06,HUGUES BAZIN,Letellier,ART-003,Jus d'orange 1.5L,Alimentation,1,3.10,3.72
+2026-12-07,11:53,DANIELLE TEIXEIRA,Robert,ART-035,Crème solaire SPF50,Hygiène,2,8.40,20.16
+2026-12-07,11:57,CHANTAL EVRARD,Leleu Charpentier SA,ART-011,Dentifrice 75ml,Hygiène,3,3.50,12.60
+2026-12-07,12:56,CHANTAL EVRARD,Joly Gallet SA,ART-019,Sac poubelle 30L,Entretien,2,3.40,8.16
+2026-12-07,13:03,ALEX GODARD,Ledoux Marques SA,ART-034,Eponge magique,Entretien,4,3.20,15.36
+2026-12-07,13:26,DANIELLE TEIXEIRA,Verdier,ART-005,Riz 1kg,Alimentation,4,4.50,21.60
+2026-12-07,13:39,ALEX GODARD,Rey Bodin S.A.S.,ART-040,Câble HDMI 2m,Assortiment,1,9.90,11.88
+2026-12-07,14:55,ANDRÉE ÉTIENNE,Fischer Muller SA,ART-031,Multiprise 6 prises,Assortiment,4,19.90,95.52
+2026-12-07,15:42,CHANTAL EVRARD,François,ART-017,Eau de javel 1L,Entretien,3,1.80,6.48
+2026-12-07,15:53,ÉRIC FAIVRE,Raynaud et Fils,ART-024,Scie circulaire,Bricolage,3,89.00,320.40
+2026-12-07,15:57,ALEX GODARD,Barre,ART-038,Purée de noisette,Alimentation,2,7.50,18.00
+2026-12-07,16:59,MATTHIEU DOS SANTOS,Hoareau SA,ART-006,Pâtes 500g,Alimentation,2,2.20,5.28
+2026-12-07,18:11,HONORÉ TECHER,Meyer,ART-007,Spaghetti 500g,Alimentation,3,2.10,7.56
+2026-12-07,18:20,ANDRÉE ÉTIENNE,Leleu Charpentier SA,ART-028,Lampe liseuse,Assortiment,2,22.50,54.00
+2026-12-07,18:33,ÉRIC FAIVRE,Verdier,ART-017,Eau de javel 1L,Entretien,4,1.80,8.64
+2026-12-07,19:10,HONORÉ TECHER,Pruvost,ART-037,Miel 500g,Alimentation,3,6.80,24.48
+2026-12-07,19:38,ÉRIC FAIVRE,Moulin,ART-037,Miel 500g,Alimentation,2,6.80,16.32
+2026-12-07,19:45,BENOÎT MASSON,Joly Gallet SA,ART-011,Dentifrice 75ml,Hygiène,4,3.50,16.80

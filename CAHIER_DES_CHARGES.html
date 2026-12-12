@@ -1,0 +1,2476 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Cahier des charges — Reprise E.Carrechan"
+    />
+    <title>Cahier des charges — Reprise E.Carrechan</title>
+    <style>
+      :root {
+        --ink: #0f1b2d;
+        --ink-2: #2a3a52;
+        --muted: #5b6b85;
+        --accent: #0b6bcb;
+        --accent-2: #0e8f5a;
+        --bg: #f7f9fc;
+        --card: #ffffff;
+        --line: #e3e8f0;
+        --line-2: #cfd8e6;
+        --warn: #b45309;
+        --ok: #047857;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        background: linear-gradient(
+          180deg,
+          #0b1220 0%,
+          #111c2e 320px,
+          var(--bg) 320px
+        );
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .hero {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 72px 32px 36px;
+        color: #e9eef7;
+      }
+      .hero__kicker {
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: #9fb3d1;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-size: clamp(30px, 4.6vw, 52px);
+        margin: 12px 0 14px;
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .hero__sub {
+        font-size: 18px;
+        color: #c7d3e7;
+        max-width: 60ch;
+      }
+      .hero__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        font-size: 12.5px;
+        color: #dfe7f5;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px 80px;
+      }
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 24px;
+        box-shadow: 0 1px 3px rgba(15, 27, 45, 0.06);
+        margin: 26px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .toc h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        color: var(--ink-2);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .toc ol {
+        margin: 0;
+        padding-left: 20px;
+        columns: 2;
+        column-gap: 36px;
+      }
+      .toc li {
+        margin: 6px 0;
+        break-inside: avoid;
+      }
+      .toc a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 14.5px;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      main.article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 48px 56px 56px;
+        box-shadow: 0 2px 10px rgba(15, 27, 45, 0.06);
+      }
+      main.article h1 {
+        font-size: 26px;
+        line-height: 1.25;
+        margin: 0 0 18px;
+        letter-spacing: -0.01em;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 14px;
+      }
+      main.article h2 {
+        font-size: 23px;
+        margin: 44px 0 14px;
+        padding-top: 6px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      main.article h3 {
+        font-size: 17.5px;
+        margin: 30px 0 10px;
+        color: var(--ink-2);
+      }
+      main.article p {
+        margin: 14px 0;
+      }
+      main.article ul,
+      main.article ol {
+        padding-left: 26px;
+        margin: 12px 0;
+      }
+      main.article li {
+        margin: 6px 0;
+      }
+      main.article blockquote {
+        border-left: 4px solid var(--accent);
+        background: #eef4fc;
+        color: var(--ink-2);
+        margin: 18px 0;
+        padding: 12px 18px;
+        border-radius: 0 10px 10px 0;
+      }
+      main.article .mermaid,
+      main.article pre {
+        background: #0f1728;
+        color: #d4e1f5;
+        padding: 18px 20px;
+        border-radius: 12px;
+        overflow: auto;
+        font-size: 13.5px;
+        line-height: 1.55;
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+      main.article code {
+        background: #eef1f7;
+        color: #123;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      main.article pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+      }
+      main.article table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 22px 0;
+        font-size: 14.5px;
+        overflow: hidden;
+        display: block;
+        max-height: 640px;
+        overflow-y: auto;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      main.article thead th {
+        position: sticky;
+        top: 0;
+        background: linear-gradient(180deg, #0e1b2d, #16233b);
+        color: #eaf0fb;
+        text-align: left;
+        padding: 11px 14px;
+        font-size: 12.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      main.article td,
+      main.article th {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        text-align: left;
+      }
+      main.article tbody tr:nth-child(even) {
+        background: #f4f7fb;
+      }
+      main.article tbody tr:hover {
+        background: #eaf1fa;
+      }
+      main.article small {
+        color: var(--muted);
+      }
+      .footer {
+        text-align: center;
+        color: #98a6c0;
+        font-size: 13px;
+        padding: 30px 0 20px;
+      }
+      @media (max-width: 760px) {
+        main.article {
+          padding: 26px 20px 30px;
+        }
+        .toc ol {
+          columns: 1;
+        }
+        main.article table {
+          font-size: 12.5px;
+        }
+        main.article td,
+        main.article th {
+          padding: 7px 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__kicker">Cahier des charges · Session TD R101</div>
+      <h1>Reprise E.Carrechan</h1>
+      <p class="hero__sub">
+        Restaurer la gestion des comptes, stocks et clients après la panne de la
+        base de données — CLI Python, Django REST, React + Tailwind et feature «
+        sync » dédiée aux factures et aux rapports.
+      </p>
+      <div class="hero__meta">
+        <span class="pill">Stack : Django + React + Tailwind</span>
+        <span class="pill">CLI : Python 3.13</span>
+        <span class="pill">Équipe : 3 étudiants</span>
+        <span class="pill">Autonomie : 24 h</span>
+      </div>
+    </header>
+    <div class="wrap">
+      <nav class="toc" aria-label="Sommaire">
+        <h2>Sommaire</h2>
+        <ol>
+          <li><a href="#sommaire">Sommaire</a></li>
+          <li>
+            <a href="#1-description-de-l-etat-actuel"
+              >1. Description de l'état actuel</a
+            >
+          </li>
+          <li>
+            <a href="#2-objectifs-du-projet-et-benefices"
+              >2. Objectifs du projet et bénéfices</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-1-objectif-principal">2.1. Objectif principal</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-2-objectifs-mesurables">2.2. Objectifs mesurables</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-3-benefices-esperes">2.3. Bénéfices espérés</a>
+          </li>
+          <li><a href="#3-perimetre">3. Périmètre</a></li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#3-1-perimetre-inclus">3.1. Périmètre inclus</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#3-2-perimetre-exclu-hors-perimetre"
+              >3.2. Périmètre exclu (hors périmètre)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#3-3-hypotheses-et-constats"
+              >3.3. Hypothèses et constats</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#3-4-contraintes">3.4. Contraintes</a>
+          </li>
+          <li>
+            <a href="#4-specifications-fonctionnelles"
+              >4. Spécifications fonctionnelles</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-1-sf-01-generation-de-donnees-d-exemple"
+              >4.1. SF-01 — Génération de données d'exemple</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-2-sf-02-lecture-et-validation-des-tickets"
+              >4.2. SF-02 — Lecture et validation des tickets</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-3-sf-03-bilan-comptable-journalier-compta-jour"
+              >4.3. SF-03 — Bilan comptable journalier (compta-jour)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-4-sf-04-bilan-comptable-hebdomadaire-compta-sem"
+              >4.4. SF-04 — Bilan comptable hebdomadaire (compta-sem)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-5-sf-05-sorties-de-stock-stock-jour-stock-sem"
+              >4.5. SF-05 — Sorties de stock (stock-jour / stock-sem)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-6-sf-06-generation-de-factures-txt-html"
+              >4.6. SF-06 — Génération de factures (txt + html)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-7-sf-07-synchronisation-web-feature-phare"
+              >4.7. SF-07 — Synchronisation web (feature phare)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-8-sf-08-logging-et-tracabilite"
+              >4.8. SF-08 — Logging et traçabilité</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-9-sf-09-qualite-verifications"
+              >4.9. SF-09 — Qualité & vérifications</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-10-sf-10-design-system-shadcn-ui"
+              >4.10. SF-10 — Design system shadcn/ui</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-11-sf-11-configuration-env"
+              >4.11. SF-11 — Configuration .env</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-12-sf-12-router-state-url"
+              >4.12. SF-12 — Router & state URL</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#4-13-sf-13-uml-diagrams">4.13. SF-13 — UML diagrams</a>
+          </li>
+          <li>
+            <a href="#5-specifications-techniques"
+              >5. Spécifications techniques</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-1-architecture-cible">5.1. Architecture cible</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-2-stockage">5.2. Stockage</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-3-stack-detaillee">5.3. Stack détaillée</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-4-schema-de-donnees-backend-orm-etendu"
+              >5.4. Schéma de données (backend, ORM étendu)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-5-schema-d-entree-csv-tickets"
+              >5.5. Schéma d'entrée CSV (tickets)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-5-bis-norme-appliquee-rfc-4180"
+              >5.5 bis. Norme appliquée : RFC 4180</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-6-api-rest-endpoints">5.6. API REST — endpoints</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-7-securite-robustesse">5.7. Sécurité & robustesse</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-8-non-fonctionnalites">5.8. Non-fonctionnalités</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-9-env-configuration-locale-sf-11"
+              >5.9. .env — configuration locale (SF-11)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-10-router-url-state-sf-12"
+              >5.10. Router & URL-state (SF-12)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-11-orm-partage-sql-orm-pour-les-autres-champs-sf-13"
+              >5.11. ORM partagé — SQL/ORM pour les autres champs (SF-13)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-12-deploiement-hors-perimetre-mentionne-pour-memoire"
+              >5.12. Déploiement (hors périmètre, mentionné pour mémoire)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-13-uml-8-diagrammes-sf-14"
+              >5.13. UML — 8 diagrammes (SF-14)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#5-14-securite-durcissement"
+              >5.14. Sécurité & durcissement</a
+            >
+          </li>
+          <li><a href="#6-ressources">6. Ressources</a></li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#6-1-equipe-1-etudiant">6.1. Équipe (1 étudiant)</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#6-2-outils-equipements">6.2. Outils & équipements</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#6-3-donnees-fournies-par-le-professeur"
+              >6.3. Données fournies par le professeur</a
+            >
+          </li>
+          <li>
+            <a href="#7-delais-et-gouvernance">7. Délais et gouvernance</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#7-1-planning-24-h">7.1. Planning (24 h)</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#7-2-seances-de-suivi-td-r101"
+              >7.2. Séances de suivi (TD R101)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#7-3-gouvernance-et-suivi">7.3. Gouvernance et suivi</a>
+          </li>
+          <li><a href="#8-budget-et-couts">8. Budget et coûts</a></li>
+          <li>
+            <a href="#9-criteres-d-evaluation-et-validation"
+              >9. Critères d'évaluation et validation</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#9-1-validation-manuelle">9.1. Validation manuelle</a>
+          </li>
+          <li>
+            <a href="#10-risques-et-mesures-d-attenuation"
+              >10. Risques et mesures d'atténuation</a
+            >
+          </li>
+          <li><a href="#11-annexes">11. Annexes</a></li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#11-1-definition-du-succes-definition-de-fait"
+              >11.1. Définition du succès (définition de « fait »)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#11-2-anciens-criteres-r101-adaptations"
+              >11.2. Anciens critères (R101) → adaptations</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#11-3-glossaire">11.3. Glossaire</a>
+          </li>
+        </ol>
+      </nav>
+      <main class="article">
+        <h1 id="cahier-des-charges-reprise-e-carrechan">
+          Cahier des charges — Reprise E.Carrechan
+        </h1>
+        <blockquote>
+          <p>
+            <strong>Projet</strong> : Reprise temporaire des opérations (compta,
+            stocks, clients) après la panne de la base de données de la grande
+            surface « E.Carrechan » <strong>Stack cible</strong> : Django + DRF
+            (API) + React 18/Router v7 + Tailwind 3 + shadcn/ui (web) — Python
+            CLI (traitement) <strong>Équipe</strong> : 1 étudiant · Johan
+            Polsinelli · Session TD R101 · Autonomie 24 h
+            <strong>Version</strong> : 2.0 · <strong>Statut</strong> : Document
+            de cadrage — validé <strong>Date</strong> : 2026-12-12
+          </p>
+        </blockquote>
+        <h2 id="sommaire">Sommaire</h2>
+        <ol>
+          <li>
+            <a href="#1-description-de-létat-actuel"
+              >Description de l'état actuel</a
+            >
+          </li>
+          <li>
+            <a href="#2-objectifs-du-projet-et-bénéfices"
+              >Objectifs du projet et bénéfices</a
+            >
+          </li>
+          <li><a href="#3-périmètre">Périmètre</a></li>
+          <li>
+            <a href="#4-spécifications-fonctionnelles"
+              >Spécifications fonctionnelles</a
+            >
+          </li>
+          <li>
+            <a href="#5-spécifications-techniques">Spécifications techniques</a>
+          </li>
+          <li><a href="#6-ressources">Ressources</a></li>
+          <li><a href="#7-délais-et-gouvernance">Délais et gouvernance</a></li>
+          <li><a href="#8-budget-et-coûts">Budget et coûts</a></li>
+          <li>
+            <a href="#9-critères-dévaluation-et-validation"
+              >Critères d'évaluation et validation</a
+            >
+          </li>
+          <li>
+            <a href="#10-risques-et-mesures-dattenuation"
+              >Risques et mesures d'atténuation</a
+            >
+          </li>
+          <li><a href="#11-annexes">Annexes</a></li>
+        </ol>
+        <h2 id="1-description-de-l-etat-actuel">
+          1. Description de l'état actuel
+        </h2>
+        <p>
+          La grande surface <strong>E.Carrechan</strong> a été touchée, le
+          <strong>jour J</strong> (panne), par la perte du
+        </p>
+        <p>
+          serveur de base de données central. Aucune donnée métier (comptes,
+          stocks, clients,
+        </p>
+        <p>
+          personnels) n'est actuellement joignable ; il ne reste que des
+          **fichiers journaliers de
+        </p>
+        <p>
+          tickets de caisse** (un fichier CSV par journée, au format
+          <code>datums_xx-z.csv</code>).
+        </p>
+        <p>Cette panne a pour conséquences immédiates :</p>
+        <ul>
+          <li>
+            <strong>Comptabilité</strong> ne sait pas clôturer la journée : pas
+            de bilan comptable journalier ni
+          </li>
+        </ul>
+        <p>hebdomadaire ;</p>
+        <ul>
+          <li>
+            <strong>Gestion des stocks</strong> ne connaît plus les quantités
+            retirées : plus de sorties de
+          </li>
+        </ul>
+        <p>stock journalier ni hebdomadaire ;</p>
+        <ul>
+          <li>
+            <strong>Service client</strong> ne peut plus émettre de factures ;
+          </li>
+          <li>
+            <strong>Gestion des personnels / responsable logistique</strong> ne
+            dispose plus d'une vue consolidée
+          </li>
+        </ul>
+        <p>des encaissements.</p>
+        <p>
+          Aujourd'hui, les équipes travaillent à la main (calculs à la
+          calculatrice, factures
+        </p>
+        <p>
+          manuscrites) et la panne s'étire : ce processus est
+          <strong>fragile</strong>, <strong>chronophage</strong> et
+        </p>
+        <p>
+          <strong>coûteux</strong>. Il faut rétablir une image
+          <strong>fiable</strong> des opérations métier à partir des
+        </p>
+        <p>
+          fichiers journaliers, <strong>le plus vite possible</strong>, tout en
+          offrant à chaque service une
+        </p>
+        <p>interface de consultation (et de contrôle) simple à utiliser.</p>
+        <p>
+          Le système retenu pour la reprise est une
+          <strong>architecture à 3 couches</strong> :
+        </p>
+        <ul>
+          <li>
+            un <strong>CLI (Python) <code>carrechan</code></strong> qui lit les
+            CSV de tickets, génère les factures/rapports
+          </li>
+        </ul>
+        <p>et pousse vers le backend ;</p>
+        <ul>
+          <li>
+            un <strong>backend (Django ORM + Django REST Framework)</strong> qui
+            stocke et sert les factures,
+          </li>
+        </ul>
+        <p>
+          rapports, syncs et
+          <strong>les autres champs du métier</strong> (clients, produits,
+          caissières,
+        </p>
+        <p>stocks, journaux comptables) via une API REST ;</p>
+        <ul>
+          <li>
+            une
+            <strong
+              >interface web (React 18 + React Router v7 + Tailwind +
+              shadcn/ui)</strong
+            >
+            qui consomme
+          </li>
+        </ul>
+        <p>
+          l'API, pilote la synchronisation et présente le tableau de bord des
+          différentes équipes
+        </p>
+        <p>(compta, stocks, client, sync).</p>
+        <p>
+          C'est ce qu'on appelle la <strong>feature « sync »</strong> : les
+          factures/rapports générés par le CLI
+        </p>
+        <p>
+          sont poussés (push) vers le backend, accumulés, structurés et exposés
+          au web ; le web
+        </p>
+        <p>
+          permet également de <strong>déclencher</strong>, de
+          <strong>suivre et de vérifier</strong> cette synchronisation.
+        </p>
+        <h2 id="2-objectifs-du-projet-et-benefices">
+          2. Objectifs du projet et bénéfices
+        </h2>
+        <h3 id="2-1-objectif-principal">2.1. Objectif principal</h3>
+        <p>
+          Restaurer, <strong>en 24 heures</strong>, une capacité de lecture et
+          de suivi des opérations
+        </p>
+        <p>
+          journaliers de la grande surface
+          <strong>à partir des seuls fichiers de tickets</strong> et fournir à
+        </p>
+        <p>
+          toute l'organisation un tableau de bord réactif et ergonomique, sans
+          risque de perte de
+        </p>
+        <p>données.</p>
+        <h3 id="2-2-objectifs-mesurables">2.2. Objectifs mesurables</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Objectif</th>
+              <th>Indicateur de succès</th>
+              <th>Cible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OBJ-01</td>
+              <td>Restaurer le bilan comptable</td>
+              <td>
+                Le CLI génère un bilan par jour et par semaine à partir d'un CSV
+                en <strong>&lt; 2 s</strong> sur 5 000 lignes
+              </td>
+              <td>100 % des CSV</td>
+            </tr>
+            <tr>
+              <td>OBJ-02</td>
+              <td>Restaurer les sorties de stock</td>
+              <td>
+                Sortie de stock journalier/hebdomadaire avec
+                <strong>quantités par référence</strong> et
+                <strong>totaux HT/TTC</strong>
+              </td>
+              <td>100 % des CSV</td>
+            </tr>
+            <tr>
+              <td>OBJ-03</td>
+              <td>Rétablir la facturation</td>
+              <td>
+                Chaque CSV produit des factures <code>txt</code>
+                <strong>et</strong> <code>html</code>, idempotentes par checksum
+              </td>
+              <td>100 % des CSV</td>
+            </tr>
+            <tr>
+              <td>OBJ-04</td>
+              <td>Synchroniser CLI → web</td>
+              <td>
+                Les factures/rapports partagent un
+                <strong>checksum sha256</strong> et un horodatage ; rechargement
+                idempotent
+              </td>
+              <td>0 doublon</td>
+            </tr>
+            <tr>
+              <td>OBJ-05</td>
+              <td>Tableau de bord web (DA haut de gamme)</td>
+              <td>
+                4 pages rendant les KPI (conversion TTC, factures, rapports,
+                sync) + filtrage/recherche/pagination dans l'URL
+              </td>
+              <td>Erreurs visibles = 0</td>
+            </tr>
+            <tr>
+              <td>OBJ-06</td>
+              <td>Expérience utilisateur</td>
+              <td>
+                CLI ergonomique (argparse), UX web responsive + shadcn/ui
+                (Stripe-like)
+              </td>
+              <td>Validation humaine</td>
+            </tr>
+            <tr>
+              <td>OBJ-07</td>
+              <td>Code et documentation</td>
+              <td>
+                Linters, tests (≥ 50) et vérificateurs automatiques — Prettier,
+                ESLint, Ruff, mypy, unittest, pre-commit, CI GitHub Actions
+              </td>
+              <td>100 %</td>
+            </tr>
+            <tr>
+              <td>OBJ-08</td>
+              <td>Générateur de données realiste</td>
+              <td>
+                Faker multi-niveaux (clean/ragged/messy) fr_FR déterministe, 4
+                séparateurs supportés
+              </td>
+              <td>Reproductible seed=42</td>
+            </tr>
+            <tr>
+              <td>OBJ-09</td>
+              <td>Parser bulletproof</td>
+              <td>
+                RFC 4180 + auto-détection + mode tolérant/strict — ≥ 30 tests
+                verts
+              </td>
+              <td>100 %</td>
+            </tr>
+            <tr>
+              <td>OBJ-10</td>
+              <td>ORM partagé</td>
+              <td>
+                Django ORM : Facture, Rapport, SyncRun + Client, Produit,
+                FactureLigne, Caissier, Stock, MouvementStock, JournalComptable
+              </td>
+              <td>100 % appliqué</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="2-3-benefices-esperes">2.3. Bénéfices espérés</h3>
+        <ul>
+          <li>
+            <strong>Réduction du temps de travail manuel</strong> pour 3 équipes
+            (compta, stocks, service client) — les chiffres sont générés et
+            synchronisés en quelques secondes ;
+          </li>
+          <li>
+            <strong>Traçabilité et fiabilité</strong> : un checksum
+            anti-falsification et un journal de synchronisation
+            (<code>SyncRun</code>) sur chaque envoi ;
+          </li>
+          <li>
+            <strong>Renaissance de la confiance</strong> : la panne devient un
+            prétexte technique documenté et reproductible, et non un goulot
+            d'étranglement ;
+          </li>
+          <li>
+            <strong>Base d'apprentissage</strong> : un projet cadré qui met en
+            pratique Python CLI, Django/DRF, React/Router v7, shadcn/ui,
+            l'automatisation des vérifications et le sens de l'UX.
+          </li>
+        </ul>
+        <h2 id="3-perimetre">3. Périmètre</h2>
+        <h3 id="3-1-perimetre-inclus">3.1. Périmètre inclus</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Domaine</th>
+              <th>Livré</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CLI Python <code>carrechan</code></td>
+              <td>
+                ✅ Générateur de données multi-niveaux (Faker fr_FR) · Parser
+                CSV robuste (RFC 4180, auto-détection) · bilan compta jour/sem ·
+                sorties de stock jour/sem · factures (txt + html) ·
+                <strong>sync HTTP vers le backend</strong>
+              </td>
+            </tr>
+            <tr>
+              <td>Backend Django + DRF</td>
+              <td>
+                ✅ API REST (health, factures, rapports, sync) · SQLite (+ JSON)
+                · endpoints sync/receive · trigger subprocess ·
+                <strong>ORM étendu</strong> (Client, Produit, FactureLigne,
+                Caissier, Stock, MouvementStock, JournalComptable)
+              </td>
+            </tr>
+            <tr>
+              <td>Frontend React 18</td>
+              <td>
+                ✅ 4 pages (Accueil, Factures, Rapports, Sync) · shadcn/ui +
+                Tailwind · filter/search/pagination dans l'URL (useSearchParams)
+                · responsive
+              </td>
+            </tr>
+            <tr>
+              <td>Qualité/Outils</td>
+              <td>
+                ✅ Ruff, ESLint, Prettier, mypy, unittest (53+), pre-commit,
+                GitHub Actions, Makefile, <code>pyproject.toml</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Documentation</td>
+              <td>
+                ✅ <code>README.md</code>, <code>ARCHITECTURE.md</code>,
+                <code>STACK.md</code>, <code>DOC.md</code>,
+                <code>CAHIER_DES_CHARGES.md/.html</code>,
+                <code>COMPTE_RENDU.md/.html</code>,
+                <code>docs/ARCHITECTURE.md</code>,
+                <code>docs/BENCHMARKS.md</code>,
+                <code>docs/DEPLOYMENT.md</code>, <code>docs/RUNBOOK.md</code>,
+                <code>docs/uml/</code>, <code>frontend/DESIGN.md</code>,
+                <code>auteurs.txt</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Environnement</td>
+              <td>
+                ✅ <code>tools/generate-env.sh</code> pour la génération de
+                <code>.env</code> local (dev/prod)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="3-2-perimetre-exclu-hors-perimetre">
+          3.2. Périmètre exclu (hors périmètre)
+        </h3>
+        <ul>
+          <li>
+            Le <strong>rétablissement effectif</strong> de la base de données
+            centralisée (non dans notre périmètre) ;
+          </li>
+          <li>
+            L'<strong>authentification utilisateurs web</strong> (la validation
+            est simplifiée à une API sans contrôle d'accès, à renforcer en
+            amélioration) ;
+          </li>
+          <li>
+            Le <strong>facturation en ligne</strong> pleinement fonctionnel (on
+            ne réalise qu'une édition de factures au format fichier) ;
+          </li>
+          <li>Toute connexion à un système de caisse externe ;</li>
+          <li>
+            Le <strong>déploiement production</strong> (nginx + Gunicorn) —
+            documenter brièvement en (§5.12), pas appliquer.
+          </li>
+        </ul>
+        <h3 id="3-3-hypotheses-et-constats">3.3. Hypothèses et constats</h3>
+        <ul>
+          <li>
+            Les fichiers de tickets CSV (<code>data/*.csv</code>) existent et
+            respectent le schéma cible (§5.5) ;
+          </li>
+          <li>
+            Le serveur web est un <strong>dev local</strong> (SQLite,
+            <code>manage.py runserver</code>) ; la production est volontairement
+            hors périmètre ;
+          </li>
+          <li>
+            <strong>Équipe = 1 personne (Johan Polsinelli)</strong> — tous les
+            livrables sont à son nom ; aucun autre étudiant n'est nommé ;
+          </li>
+          <li>
+            Les fichiers du professeur (<code>data/Gxy-z.csv</code>) sont
+            <strong>fournis</strong>, pas générés (cf. §6.3).
+          </li>
+        </ul>
+        <h3 id="3-4-contraintes">3.4. Contraintes</h3>
+        <ul>
+          <li><strong>24 h</strong> d'autonomie ;</li>
+          <li>
+            <strong>Aucun JavaScript public</strong> dans le rapport HTML (le
+            rapport HTML est généré par <code>tools/md2html.py</code>) ;
+          </li>
+          <li><strong>Taille du site ≤ 100 Mo</strong> (cible ≤ 10 Mo) ;</li>
+          <li>
+            <strong>Pas d'autres rendus</strong> que le ZIP + l'HTML déposé sur
+            le serveur (voir §11).
+          </li>
+        </ul>
+        <h2 id="4-specifications-fonctionnelles">
+          4. Spécifications fonctionnelles
+        </h2>
+        <p>
+          Chaque SF-xx correspond à un livrable testable. Les commandes
+          utilisent la forme <code>carrechan …</code> après
+          <code>pip install -e ./cli</code>.
+        </p>
+        <h3 id="4-1-sf-01-generation-de-donnees-d-exemple">
+          4.1. SF-01 — Génération de données d'exemple
+        </h3>
+        <p>
+          <strong>Commande</strong> :
+          <code
+            >carrechan gen --file data/exemple.csv --days 5 --seed 42 [--level
+            clean|ragged|messy] [--delimiter ,|;|\\t|\\|]</code
+          >
+        </p>
+        <ul>
+          <li>
+            <strong>Génération déterministe</strong> (même seed → mêmes données
+            bit-à-bit) ;
+          </li>
+          <li>
+            <strong>Locale fr_FR</strong> (Faker <code>fr_FR</code>) — noms de
+            pays/villes/entreprises cohérents pour un déploiement français ;
+          </li>
+          <li><strong>3 niveaux de "santé" des données</strong> :</li>
+          <li>
+            <code>clean</code> — jeu propre, ordonné, complet (production saine)
+            ;
+          </li>
+          <li>
+            <code>ragged</code> — cellules vides, lignes vides, dates
+            désordonnées (cas bord réel) ;
+          </li>
+          <li>
+            <code>messy</code> — erreurs de format volontairement dupliquées
+            (dates fausses comme <code>2026-02-31</code>,
+          </li>
+        </ul>
+        <p>
+          heures invalides <code>25:99</code>, quantités négatives, TTC non
+          numériques, doublons, espaces
+        </p>
+        <p>autour des champs) ;</p>
+        <ul>
+          <li>
+            <strong>Séparateur auto-détectable</strong> (<code>,</code>
+            <code>;</code> <code>\t</code> <code>|</code>) — le parseur
+            auto-détecte si non précisé ;
+          </li>
+          <li>
+            <strong>4 séparateurs supportés</strong> et 1 seul jeu de
+            configuration (<code>--days</code>, <code>--seed</code>,
+            <code>--start</code>, <code>--rows-per-day</code>).
+          </li>
+        </ul>
+        <p>
+          <strong>Sortie</strong> : fichier CSV fictif UTF-8, déterministe,
+          schéma §5.5.
+        </p>
+        <p>
+          <strong>Garantie</strong> : <code>carrechan gen</code> n'écrit jamais
+          l'en-tête si le fichier existe — le comportement par défaut est de
+          <strong>re-générer</strong> et écraser (idempotente).
+        </p>
+        <h3 id="4-2-sf-02-lecture-et-validation-des-tickets">
+          4.2. SF-02 — Lecture et validation des tickets
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> : interne (<code>parser.py</code>) —
+            importé par les autres SF.
+          </li>
+          <li>
+            <strong>Entrée</strong> : path CSV — UTF-8, BOM tolerated,
+            séparateur auto-détecté (<code>,</code> <code>;</code>
+            <code>\t</code> <code>|</code>).
+          </li>
+          <li>
+            <strong>Sortie</strong> : liste de <code>Ticket</code> (date, heure,
+            caissier, client, référence, désignation, catégorie, quantité, prix
+            HT, TVA, montant TTC) + liste de
+            <code>ValidationIssue</code> (ligne, champ, message).
+          </li>
+          <li><strong>Validations détaillées</strong> :</li>
+          <li>
+            <code>date</code> strict <code>YYYY-MM-DD</code> + parsing réel via
+            <code>datetime.date.fromisoformat</code> (rejette
+            <code>2026-02-31</code>) ;
+          </li>
+          <li>
+            <code>heure</code> regex <code>([01]\d|2[0-3]):[0-5]\d</code> ;
+          </li>
+          <li><code>quantite</code> entier &gt; 0 ;</li>
+          <li><code>prix_unitaire</code> float ≥ 0 ;</li>
+          <li><code>montant_ttc</code> float &gt; 0 ;</li>
+          <li>
+            <strong>Cohérence TTC</strong> : le CLI recalcule
+            <code>quantite × prix × 1.2</code> et <strong>signale</strong> toute
+            divergence &gt; 0.05 € ;
+          </li>
+          <li><strong>Lignes vides ignorées</strong> silencieusement ;</li>
+          <li>
+            <strong>Lignes ragées</strong> (cellules manquantes / extra en trop)
+            signalées sans bloquer ;
+          </li>
+          <li>
+            <strong>Mode tolérant</strong> par défaut (continue + logs),
+            <strong>mode strict</strong> si <code>--strict</code> →
+            <code>CsvParseError</code> ;
+          </li>
+          <li>
+            <strong>En-tête manquant</strong> (colonnes requises) →
+            <code>CsvParseError</code> immédiatement.
+          </li>
+        </ul>
+        <h3 id="4-3-sf-03-bilan-comptable-journalier-compta-jour">
+          4.3. SF-03 — Bilan comptable journalier (compta-jour)
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> :
+            <code
+              >carrechan compta-jour FILE [--format txt|json|html] [--out
+              PATH]</code
+            >
+          </li>
+          <li>
+            <strong>Sortie</strong> : total HT, total TTC, nombre de tickets,
+            nombre de lignes, ventilation par catégorie (quantité, HT, TTC),
+            top-5 références, horodatage.
+          </li>
+        </ul>
+        <h3 id="4-4-sf-04-bilan-comptable-hebdomadaire-compta-sem">
+          4.4. SF-04 — Bilan comptable hebdomadaire (compta-sem)
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> :
+            <code>carrechan compta-sem DIR [--format ...]</code>
+          </li>
+          <li>
+            <strong>Sortie</strong> : agrégation par
+            <strong>semaine ISO</strong> : nombre de jours, total TTC, ticket
+            moyen par jour, top catégories.
+          </li>
+        </ul>
+        <h3 id="4-5-sf-05-sorties-de-stock-stock-jour-stock-sem">
+          4.5. SF-05 — Sorties de stock (stock-jour / stock-sem)
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> : <code>carrechan stock-jour FILE</code> ·
+            <code>carrechan stock-sem DIR</code>
+          </li>
+          <li>
+            <strong>Sortie</strong> : liste par référence (désignation,
+            catégorie) : <strong>quantité vendue</strong>, total HT/TTC ; vue
+            hebdo par semaine.
+          </li>
+        </ul>
+        <h3 id="4-6-sf-06-generation-de-factures-txt-html">
+          4.6. SF-06 — Génération de factures (txt + html)
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> :
+            <code
+              >carrechan factures FILE [--format txt|html|both] --out
+              output/factures/</code
+            >
+          </li>
+          <li>
+            <strong>Sortie</strong> : par <strong>client et par jour</strong> :
+            numéro, date, lignes, sous-total HT, TVA, total TTC ; fichier
+            <code>.txt</code> et <code>.html</code> + index JSON +
+            <strong>checksum sha256</strong> anti-doublon pour la sync ;
+          </li>
+          <li>
+            <strong>Garantie</strong> : re-génération de la même CSV →
+            <strong>idempotence</strong> (checksums identiques).
+          </li>
+        </ul>
+        <h3 id="4-7-sf-07-synchronisation-web-feature-phare">
+          4.7. SF-07 — Synchronisation web (feature phare)
+        </h3>
+        <p>
+          <strong>Commande</strong> :
+          <code
+            >carrechan sync FILE [--backend http://127.0.0.1:8000] [--timeout
+            10]</code
+          >
+        </p>
+        <ul>
+          <li>
+            <strong>Pipeline</strong> : lecture CSV → recalcul factures +
+            rapports → <code>POST /api/sync/receive/</code> → enregistrement des
+            <code>SyncRun</code> et des objets par checksum ;
+          </li>
+          <li><strong>Web</strong> :</li>
+          <li>
+            page <strong>Sync</strong> : état (nombre de Runs, dernier succès,
+            dernier échec, total factures/rapports), bouton « Lancer la sync »
+            (<code>POST /api/sync/trigger/</code>) ;
+          </li>
+          <li>
+            page <strong>Factures</strong> : liste filtrante, recherche,
+            pagination — état dans l'URL
+            (<code>?search=&amp;day=&amp;page=</code>) ;
+          </li>
+          <li>
+            page <strong>Rapports</strong> : chart CSS des totaux par période —
+            filtre <code>type</code> en URL ;
+          </li>
+          <li>
+            page <strong>Accueil</strong> : KPI temps réel (TTC aujourd'hui,
+            factures, sync status) ;
+          </li>
+          <li>
+            <strong>Sécurité</strong> : endpoint idempotent (checksum) — jamais
+            de doublon ; aucun secret exposé dans l'UI.
+          </li>
+        </ul>
+        <h3 id="4-8-sf-08-logging-et-tracabilite">
+          4.8. SF-08 — Logging et traçabilité
+        </h3>
+        <ul>
+          <li>
+            Chemin par défaut <code>output/logs/</code> (fichier
+            <code>run-YYYYMMDD-HHMMSS.log</code> + <code>sync-*.log</code>) ;
+          </li>
+          <li>Chaque commande écrit un log horodaté (stdout + fichier) ;</li>
+          <li>
+            L'endpoint web <code>/api/health/</code> renvoie le statut du
+            service (uptime, version).
+          </li>
+        </ul>
+        <h3 id="4-9-sf-09-qualite-verifications">
+          4.9. SF-09 — Qualité &amp; vérifications
+        </h3>
+        <ul>
+          <li>
+            <strong>Tests</strong> :
+            <code>python -m unittest discover cli/tests</code> — parsing,
+            agrégations, idempotence, checksum,
+            <strong>générateur multi-niveaux</strong>,
+            <strong>parser RFC 4180</strong> (≥ 50 tests au total) ;
+          </li>
+          <li>
+            <strong>Linters</strong> : Ruff (Python) + ESLint + Prettier + mypy
+            + ruff format ;
+          </li>
+          <li>
+            <strong>pre-commit</strong> : ruff, prettier, end-of-file-fixer,
+            trailing-whitespace, check-added-large-files ;
+          </li>
+          <li>
+            <strong>CI</strong> : GitHub Actions (3 jobs : <code>lint</code>,
+            <code>test</code>, <code>build</code>).
+          </li>
+        </ul>
+        <h3 id="4-10-sf-10-design-system-shadcn-ui">
+          4.10. SF-10 — Design system shadcn/ui
+        </h3>
+        <ul>
+          <li>
+            <strong>Composants</strong> :
+            <code>Button</code
+            >/<code>Card</code>/<code>Badge</code>/<code>Input</code>/<code>Skeleton</code>/<code>Separator</code>/<code
+              >Table</code
+            >
+            + tokens HSL (OKLCH-like) — écriture JSX (shadcn convention, style
+            conservé) ;
+          </li>
+          <li>
+            <strong>Theme</strong> : neutre <code>#f8fafc</code> + accent indigo
+            <code>#533afd</code> + spacing 4px + radius 6px + Inter/system-ui ;
+          </li>
+          <li>
+            <strong>Etats</strong> : <code>loading</code> (Skeleton),
+            <code>empty</code> (EmptyState), <code>error</code> (ErrorNotice),
+            <code>status</code> (StatusBadge), <code>pages</code> (React Router
+            v7) ;
+          </li>
+          <li>
+            <strong>Document</strong> : <code>frontend/DESIGN.md</code> — tout
+            token, tout composant, référence Stripe/Linear/Vercel.
+          </li>
+        </ul>
+        <h3 id="4-11-sf-11-configuration-env">
+          4.11. SF-11 — Configuration .env
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> : <code>tools/generate-env.sh</code> (dev
+            par défaut ; branche <code>production</code> si
+            <code>DJANGO_ENV=production</code>) ;
+          </li>
+          <li>
+            <strong>Contenu</strong> :
+            <code>DJANGO_SECRET_KEY</code> (aléatoire, non commitée),
+            <code>DJANGO_DEBUG</code>, <code>DJANGO_ALLOWED_HOSTS</code>,
+            <code>DJANGO_DB_NAME</code>, <code>CORS_ALLOW_ALL_ORIGINS</code>,
+            <code>VITE_API_BASE_URL</code>, <code>LOG_LEVEL</code> ;
+          </li>
+          <li>
+            <strong>Sécurité</strong> : file <code>chmod 600</code>, ajoutée à
+            <code>.gitignore</code>, jamais commitée ;
+          </li>
+          <li>
+            <strong>Usage</strong> : <code>tools/generate-env.sh</code> →
+            <code>.env</code> lu par
+            <code>backend/carrechan/settings.py</code> (fallbacks
+            <code>CARRECHAN_*</code> env vars).
+          </li>
+        </ul>
+        <h3 id="4-12-sf-12-router-state-url">
+          4.12. SF-12 — Router &amp; state URL
+        </h3>
+        <ul>
+          <li>
+            <strong>Router</strong> : React Router v7 (library mode) +
+            <strong>HashRouter</strong> (SPA statique, pas de fallback serveur)
+            ;
+          </li>
+          <li>
+            <strong>State URL</strong> : <code>useSearchParams</code> (replace
+            pour recherche, push pour navigation) —
+          </li>
+        </ul>
+        <p>
+          pas de <code>useSearchParams</code> plus nuqs (cf. §5.10 benchmark) ;
+        </p>
+        <ul>
+          <li>
+            <strong>Pages</strong> : <code>/</code> (Accueil),
+            <code>/factures</code> (<code>?search=&amp;day=&amp;page=</code>),
+            <code>/rapports</code> (<code>?type=</code>), <code>/sync</code>.
+          </li>
+        </ul>
+        <h3 id="4-13-sf-13-uml-diagrams">4.13. SF-13 — UML diagrams</h3>
+        <ul>
+          <li>
+            <strong>Format</strong> : sources <code>.puml</code> (PlantUML) dans
+            <code>docs/uml/</code> ;
+          </li>
+          <li>
+            <strong>8 diagrammes</strong> : architecture, séquence sync,
+            ER/class, components, deployment, activity sync, classes CLI,
+            séquence validation ;
+          </li>
+          <li>
+            <strong>Architecture SVG statique</strong> dans
+            <code>docs/uml/architecture.svg</code> ;
+          </li>
+          <li>
+            <strong>README</strong> dans
+            <code>docs/uml/README.md</code> indiquant comment re-rendre.
+          </li>
+        </ul>
+        <h2 id="5-specifications-techniques">5. Spécifications techniques</h2>
+        <h3 id="5-1-architecture-cible">5.1. Architecture cible</h3>
+        <pre><code class="language-text">┌─────────────────────────────┐      ┌──────────────────────────────────┐      ┌────────────────────────┐
+│  data/*.csv (tickets)       │      │  Django + DRF (backend)          │      │  React 18 SPA          │
+│  (Gxy-z.csv pro / gen dev)  │      │  (port 8000)                     │      │  (port 5173)           │
+└──────────────┬──────────────┘      │  SQLite (ORM étendu)             │      │  Router v7            │
+               │                      │  Facture · Rapport · SyncRun   │  pull  │  shadcn/ui            │
+               ▼                      │  Client · Produit ·            │◀──────│  useSearchParams      │
+┌─────────────────────────────┐  push  │  Caissier · Stock ·            │──────▶│  KPI + chart          │
+│  CLI Python (carrechan)     │───────▶│  MouvementStock ·               │      │  4 pages              │
+│  gen · parser · compta ·    │        │  JournalComptable               │      │                       │
+│  stock · factures · sync    │        │  /api/health/ · /factures/    │      │                       │
+└─────────────────────────────┘        │  /rapports/ · /sync/trigger/   │      └────────────┬───────────┘
+                                      │  /sync/status/ · /sync/receive/│                  │
+                                      └────────────┬───────────────────┘                  │
+                                      logs: output/logs/                                  │
+                                      CLI ↔ web : feature phare                           │</code></pre>
+        <h3 id="5-2-stockage">5.2. Stockage</h3>
+        <ul>
+          <li>
+            <strong>Backend</strong> : SQLite (défaut) — tables
+            <code>fact_facture</code>, <code>rapport</code>,
+            <code>sync_run</code>, <code>client</code>, <code>produit</code>,
+            <code>facture_ligne</code>, <code>caissier</code>,
+            <code>stock</code>, <code>mouvement_stock</code>,
+            <code>journal_comptable</code> (voir §5.4). Migration Postgres/MySQL
+            par simple modification de <code>DATABASES</code>.
+          </li>
+          <li>
+            <strong>CLI</strong> : écrit dans <code>output/</code> (factures
+            <code>.txt/.html</code>, bilans, logs).
+          </li>
+          <li>
+            <strong>Données d'entrée</strong> :
+            <code>data/*.csv</code> (fournies par le professeur —
+            <code>Gxy-z.csv</code> — ou générées via SF-01).
+          </li>
+        </ul>
+        <h3 id="5-3-stack-detaillee">5.3. Stack détaillée</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Composant</th>
+              <th>Technologie</th>
+              <th>Version</th>
+              <th>Raison</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CLI</td>
+              <td>
+                Python 3.13 + argparse + stdlib (csv, hashlib, urllib) + Faker +
+                supacsv (opt.)
+              </td>
+              <td>3.13</td>
+              <td>Léger, offline-friendly, Faker pour données réalistes</td>
+            </tr>
+            <tr>
+              <td>Backend</td>
+              <td>Django + Django REST Framework</td>
+              <td>5.x / 6.x</td>
+              <td>Production-grade, ORM étendu, CRUD REST idempotent</td>
+            </tr>
+            <tr>
+              <td>Web</td>
+              <td>React 18 + Vite 5 + Tailwind 3 + shadcn/ui-style</td>
+              <td>—</td>
+              <td>Écosystème standard, responsive, DA professionane</td>
+            </tr>
+            <tr>
+              <td>Router</td>
+              <td>React Router v7 (library mode, HashRouter)</td>
+              <td>7.18</td>
+              <td>Standard, zéro config serveur, hash mode pour statique</td>
+            </tr>
+            <tr>
+              <td>State URL</td>
+              <td>useSearchParams natif</td>
+              <td>—</td>
+              <td>Zéro dépendance, convention replace/push</td>
+            </tr>
+            <tr>
+              <td>Qualité</td>
+              <td>Ruff, ESLint, Prettier, mypy, pre-commit</td>
+              <td>—</td>
+              <td>Automatisation, zéro erreur à la livraison</td>
+            </tr>
+            <tr>
+              <td>CI</td>
+              <td>GitHub Actions</td>
+              <td>—</td>
+              <td>lint + test + build à chaque push</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="5-4-schema-de-donnees-backend-orm-etendu">
+          5.4. Schéma de données (backend, ORM étendu)
+        </h3>
+        <p>Tables existantes (conservées) :</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Colonnes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fact_facture</code></td>
+              <td>
+                <code
+                  >id, numero, date, client, lignes (JSON), sous_total_ht, tva,
+                  total_ttc, source_file, checksum, created_at, synced_at</code
+                >
+                — <code>numero</code> et <code>checksum</code> uniques
+              </td>
+            </tr>
+            <tr>
+              <td><code>rapport</code></td>
+              <td>`id, type (compta_jour \</td>
+            </tr>
+            <tr>
+              <td><code>sync_run</code></td>
+              <td>`id, started_at, finished_at, status (started\</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Tables étendues (CDC §5.11) :</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Colonnes</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>client</code></td>
+              <td>
+                <code
+                  >id, code (UNIQUE), raison_sociale, email, telephone, adresse,
+                  code_postal, ville, pays, actif, created_at</code
+                >
+              </td>
+              <td>Référence clients, facturation, compta</td>
+            </tr>
+            <tr>
+              <td><code>produit</code></td>
+              <td>
+                <code
+                  >id, reference (UNIQUE), designation, categorie, prix_ht,
+                  unit_id, actif, created_at</code
+                >
+              </td>
+              <td>Catalogue produits, stocks</td>
+            </tr>
+            <tr>
+              <td><code>facture_ligne</code></td>
+              <td>
+                <code
+                  >id, facture (FK → Facture), produit (FK → Produit nullable),
+                  reference, designation, categorie, quantite,
+                  prix_unitaire_ht</code
+                >
+              </td>
+              <td>Lines de factures (réutilisable)</td>
+            </tr>
+            <tr>
+              <td><code>caissier</code></td>
+              <td><code>id, nom (UNIQUE), poste, actif, created_at</code></td>
+              <td>Fiches personnels</td>
+            </tr>
+            <tr>
+              <td><code>stock</code></td>
+              <td>
+                <code
+                  >id, produit (FK), emplacement, quantite, seuil_alerte,
+                  updated_at</code
+                >
+              </td>
+              <td>Stock par produit/emplacement (UNIQUE par pairs)</td>
+            </tr>
+            <tr>
+              <td><code>mouvement_stock</code></td>
+              <td>`id, produit (FK), type (entree\</td>
+              <td>sortie\</td>
+            </tr>
+            <tr>
+              <td><code>journal_comptable</code></td>
+              <td>`id, date, type (vente\</td>
+              <td>achat\</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Voir note : chaque table a un <code>checksum</code> ou FK unique
+          (idempotence + référentialité).
+        </p>
+        <h3 id="5-5-schema-d-entree-csv-tickets">
+          5.5. Schéma d'entrée CSV (tickets)
+        </h3>
+        <p>
+          Fichier <code>.csv</code> UTF-8, <strong>en-tête obligatoire</strong>,
+          <strong
+            >délimiteur <code>,</code> <code>;</code> <code>\t</code> ou
+            <code>|</code></strong
+          >
+          (auto-détecté) :
+        </p>
+        <pre><code class="language-csv">date,heure,caissier,client,reference,designation,categorie,quantite,prix_unitaire,montant_ttc
+2026-12-01,08:12,A. Martin,Client-12,ART-001,Lait 1L,Alimentation,3,1.20,4.32
+2026-12-01,08:14,A. Martin,Client-12,ART-002,Porridge,Alimentation,2,2.50,5.00</code></pre>
+        <p>Validations (cf. SF-02) :</p>
+        <ul>
+          <li>
+            <code>date</code> : <code>YYYY-MM-DD</code> (date réelle —
+            <code>2026-02-31</code> est rejetée) ; <code>heure</code> :
+            <code>HH:MM</code> réel ;
+          </li>
+          <li>
+            <code>quantite</code> &gt; 0 ; <code>prix_unitaire</code> ≥ 0 ;
+            <code>montant_ttc</code> ≈
+            <code>quantité × prix × 1.2</code> (tolérance 0.05 €) ;
+          </li>
+          <li>
+            <code>categorie</code>, <code>reference</code>,
+            <code>designation</code>, <code>client</code>,
+            <code>caissier</code> : non vides (champs manquants signalés sans
+            bloquer — mode tolérant).
+          </li>
+        </ul>
+        <blockquote>
+          <p>
+            Le schéma d'origine <code>Gxy-z.csv</code> est
+            <strong>toléralement interprété</strong> : le CLI ne bloque pas la
+            livraison même si quelques lignes sont mal formées, mais il consigne
+            exactement les lignes rejetées dans le log.
+          </p>
+        </blockquote>
+        <h3 id="5-5-bis-norme-appliquee-rfc-4180">
+          5.5 bis. Norme appliquée : RFC 4180
+        </h3>
+        <p>
+          Le parser suit la
+          <a href="https://www.rfc-editor.org/rfc/rfc4180.html"
+            ><strong
+              >RFC 4180 — Common Format and MIME Type for CSV Files</strong
+            ></a
+          >
+          + contraintes spécifiques E.Carrechan :
+        </p>
+        <ul>
+          <li>Encodage UTF-8 avec BOM tolerated (<code>utf-8-sig</code>) ;</li>
+          <li>
+            Délimiteur détecté par comptage (<code>,</code> <code>;</code>
+            <code>\t</code> <code>|</code>) ;
+          </li>
+          <li>
+            Champs entre guillemets : <code>"..."</code> — guillemets doublés →
+            <code>""</code> ;
+          </li>
+          <li>
+            <strong>Champs entre guillemets</strong> avec virgule/saut de
+            ligne/séparateur interne : valeurs brutes préservées ;
+          </li>
+          <li>
+            <strong>Lignes vides ignorées</strong> silencieusement (caractère
+            vide en toute colonne) ;
+          </li>
+          <li>
+            <strong>Injections en trop/insuffisance</strong> (ragged) :
+            signalées par <code>ValidationIssue("rangée ...")</code> ;
+          </li>
+          <li>Mode strict → <code>CsvParseError</code>.</li>
+        </ul>
+        <p>Tests — cf. §5.7.</p>
+        <h3 id="5-6-api-rest-endpoints">5.6. API REST — endpoints</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Méthode</th>
+              <th>Endpoint</th>
+              <th>Rôle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/health/</code></td>
+              <td>Statut du service et du CLI (uptime, version)</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/factures/</code></td>
+              <td>
+                Liste paginée, filtre <code>?day=YYYY-MM-DD</code>,
+                <code>?client=</code>, <code>?search=</code>,
+                <code>?limit=</code>, <code>?offset=</code>
+              </td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/factures/{id}/</code></td>
+              <td>Détail facture (lignes, totaux, checksum)</td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/rapports/</code></td>
+              <td>
+                Liste des rapports (<code>?type=compta_jour</code>,
+                <code>?limit=</code>)
+              </td>
+            </tr>
+            <tr>
+              <td>GET</td>
+              <td><code>/api/sync/status/</code></td>
+              <td>
+                <code
+                  >{last_run, total_runs, total_factures, total_rapports, runs:
+                  []}</code
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td><code>/api/sync/receive/</code></td>
+              <td>
+                Payload <code>{"factures": [...], "rapports": [...]}</code> —
+                upsert par checksum
+              </td>
+            </tr>
+            <tr>
+              <td>POST</td>
+              <td><code>/api/sync/trigger/</code></td>
+              <td>
+                Lance <code>carrechan sync data/&lt;file&gt;</code> asynchrone
+                (subprocess)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Notes d'extension</strong> : les endpoints
+          <code>/api/clients/</code>, <code>/api/produits/</code>,
+          <code>/api/caissieres/</code> n'existent pas (hors périmètre du web
+          actuel) ; les modèles existent dans l'ORM pour réutilisation (§5.11).
+        </p>
+        <h3 id="5-7-securite-robustesse">5.7. Sécurité &amp; robustesse</h3>
+        <ul>
+          <li>
+            <strong>Aucun secret dans le dépôt</strong> (aucune clé API, aucun
+            token) — le <code>.env</code> local est
+            <strong>gitignored</strong> ;
+          </li>
+          <li>
+            <strong>Idempotence</strong> : les objets sont uniques par
+            <code>checksum</code> → ré-envoi bénin ;
+          </li>
+          <li>
+            <strong>Validation stricte</strong> des payloads côté API (DRF
+            serializers) ;
+          </li>
+          <li>
+            <strong>Logging</strong> côté web (console) + côté CLI
+            (<code>output/logs/</code>) ;
+          </li>
+          <li>
+            <strong>Parser RFC 4180</strong> — auto-détection + tolérant +
+            strict ;
+          </li>
+          <li>
+            <strong>Health endpoint</strong> pour le monitoring (uptime,
+            version, time).
+          </li>
+        </ul>
+        <h3 id="5-8-non-fonctionnalites">5.8. Non-fonctionnalités</h3>
+        <ul>
+          <li>
+            <strong>Performance</strong> : CLI &lt; 2 s sur 5 000 lignes (testée
+            sur 10 000 lignes dans <code>test_parser_official.py</code>) ;
+          </li>
+          <li>
+            <strong>Scalabilité</strong> : le backend sert au moins 3 équipes
+            sans dégradation apparente ;
+          </li>
+          <li>
+            <strong>Disponibilité</strong> : la doc web accessible sans accès
+            internet (bundle local).
+          </li>
+        </ul>
+        <h3 id="5-9-env-configuration-locale-sf-11">
+          5.9. .env — configuration locale (SF-11)
+        </h3>
+        <ul>
+          <li>
+            <strong>Commande</strong> :
+            <code>tools/generate-env.sh [output]</code> — génère
+            <code>.env</code> à la racine du projet ;
+          </li>
+          <li>
+            <strong>Dev par défaut</strong> (development) :
+            <code>DJANGO_SECRET_KEY=&lt;random-hex&gt;</code>,
+            <code>DJANGO_DEBUG=true</code>,
+            <code>CORS_ALLOW_ALL_ORIGINS=true</code>,
+            <code>VITE_API_BASE_URL=http://127.0.0.1:8000/api</code> ;
+          </li>
+          <li>
+            <strong>Production</strong> :
+            <code>DJANGO_ENV=production tools/generate-env.sh</code> →
+            <code>DJANGO_DEBUG=false</code>,
+            <code>CORS_ALLOW_ALL_ORIGINS=false</code>,
+            <code>CORS_ALLOWED_ORIGINS=&lt;prod-domain&gt;</code> ;
+          </li>
+          <li>
+            <strong>Usage</strong> : le backend lit <code>.env</code> au
+            chargement (priorité : <code>os.environ</code> &gt;
+            <code>.env</code> &gt; défaut dev) ; le frontend lit
+            <code>VITE_API_BASE_URL</code> (en production, doit être un
+            reverse-proxy du bon nom de domaine) ;
+          </li>
+          <li>
+            <strong>Sécurité</strong> : <code>chmod 600</code>,
+            <code>.gitignore</code>, aucun ancien secret dans git.
+          </li>
+        </ul>
+        <h3 id="5-10-router-url-state-sf-12">
+          5.10. Router &amp; URL-state (SF-12)
+        </h3>
+        <ul>
+          <li>
+            <strong>Router</strong> : React Router v7, library mode (pas de file
+            routing), <strong>HashRouter</strong> (static SPA, pas de fallback
+            serveur) ;
+          </li>
+          <li>
+            <strong>URL comme source de vérité</strong> :
+            <code>useSearchParams</code> natif ; convention :
+          </li>
+          <li>
+            <code>search</code>, <code>type</code> →
+            <code>replace: true</code> (état éphémère, ne pollue pas
+            l'historique) ;
+          </li>
+          <li>
+            <code>page</code>, <code>day</code>, <code>type</code> → push
+            (navigation réelle, cliquable) ;
+          </li>
+          <li><strong>pagination reset</strong> à 1 lors de filtration ;</li>
+          <li>
+            <strong>défauts omnis dans l'URL</strong> (<code>?search=</code>
+            sans valeur est supprimé) ;
+          </li>
+          <li>
+            <strong>Benchmarks</strong> : cf.
+            <a href="docs/BENCHMARKS.md"><code>docs/BENCHMARKS.md</code></a> —
+            choix React Router v7 (vs TanStack Router v1.168) et
+            <code>useSearchParams</code> (vs nuqs, vs use-query-params).
+          </li>
+        </ul>
+        <h3 id="5-11-orm-partage-sql-orm-pour-les-autres-champs-sf-13">
+          5.11. ORM partagé — SQL/ORM pour les autres champs (SF-13)
+        </h3>
+        <p>Le CDC §5.4 liste les tables étendues. Leurs usages métier :</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Client</code></td>
+              <td>
+                Référence pour facturation, compta, stock — lié au JSON
+                <code>client</code> du ticket via chargement
+              </td>
+            </tr>
+            <tr>
+              <td><code>Produit</code></td>
+              <td>
+                Référence à la table des références (ART-001…) — stock par
+                produit via <code>Stock</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>FactureLigne</code></td>
+              <td>
+                Ligne de facture, lié à <code>Facture</code> +
+                <code>Produit</code> — réutiliser à la place du JSON pour les
+                analyses avancées
+              </td>
+            </tr>
+            <tr>
+              <td><code>Caissier</code></td>
+              <td>
+                Fiches personnels — lié à <code>tickets_by_caissier</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>Stock</code> + <code>MouvementStock</code></td>
+              <td>
+                Stock quantitatif par produit/emplacement + journal des
+                entrées/sorties
+              </td>
+            </tr>
+            <tr>
+              <td><code>JournalComptable</code></td>
+              <td>
+                Compte de résultat, journal des écritures générées par
+                vente/achat
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Pourquoi ORM et pas SQL brut ?</strong>
+          <code>Django ORM</code> offre :
+        </p>
+        <ul>
+          <li>Validation structurelle des types (Decimal, DateField, FK) ;</li>
+          <li>
+            Migration <code>makemigrations</code>/<code>migrate</code> pour
+            l'évolution du schéma ;
+          </li>
+          <li>
+            ORM-extensions (annotated queries,
+            <code>only</code>/<code>select_related</code>) — pas de SQL manuel
+            fragile ;
+          </li>
+          <li>
+            API DRF traversable — cohérence avec les endpoints publics
+            existants.
+          </li>
+        </ul>
+        <p>
+          Le CLI n'écrit pas dans ces tables directement (le ORM est côté
+          backend) ; l'endpoint <code>/api/sync/receive/</code> upsert
+          <code>Facture</code> et <code>Rapport</code>, tandis que les tables
+          étendues existent pour réutilisation par le web futur (cf. §11.2).
+        </p>
+        <h3 id="5-12-deploiement-hors-perimetre-mentionne-pour-memoire">
+          5.12. Déploiement (hors périmètre, mentionné pour mémoire)
+        </h3>
+        <p>
+          Voir <code>docs/uml/05-deployment.puml</code> — Nginx + Gunicorn +
+          Django + SQLite (/var/www/...).
+        </p>
+        <p>
+          Le build du frontend (<code>npm run build</code>) produit
+          <code>dist/</code> servi par Nginx.
+        </p>
+        <h3 id="5-13-uml-8-diagrammes-sf-14">
+          5.13. UML — 8 diagrammes (SF-14)
+        </h3>
+        <p>Sources <code>.puml</code> (voir <code>docs/uml/</code>) :</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Fichier</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>01-architecture.puml</code></td>
+              <td>C4 niveau contexte</td>
+            </tr>
+            <tr>
+              <td><code>02-sequence-sync.puml</code></td>
+              <td>Séquence (sync)</td>
+            </tr>
+            <tr>
+              <td><code>03-er.puml</code></td>
+              <td>ERD</td>
+            </tr>
+            <tr>
+              <td><code>04-components.puml</code></td>
+              <td>Composants</td>
+            </tr>
+            <tr>
+              <td><code>05-deployment.puml</code></td>
+              <td>Déploiement</td>
+            </tr>
+            <tr>
+              <td><code>06-activity-sync.puml</code></td>
+              <td>Activité</td>
+            </tr>
+            <tr>
+              <td><code>07-class.puml</code></td>
+              <td>Classes (CLI domain)</td>
+            </tr>
+            <tr>
+              <td><code>08-sequence-facture-validation.puml</code></td>
+              <td>Séquence (validation)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Architecture SVG statique : <code>docs/uml/architecture.svg</code>.
+        </p>
+        <h3 id="5-14-securite-durcissement">
+          5.14. Sécurité &amp; durcissement
+        </h3>
+        <ul>
+          <li>
+            <code>SECRET_KEY</code> = aléatoire, local seulement (<code
+              >.env</code
+            >
+            gitignored, <code>chmod 600</code>) ;
+          </li>
+          <li>
+            <code>debug=False</code> en production — cf.
+            <code>DJANGO_ENV=production tools/generate-env.sh</code> ;
+          </li>
+          <li>
+            <code>ALLOWED_HOSTS</code> configuré —
+            <code>127.0.0.1,localhost,.e2b.app</code> par défaut ;
+          </li>
+          <li><code>CORS</code> ouvert en dev uniquement ;</li>
+          <li>SQLite local (dev) — passage à Postgres en prod (cf. §11.2) ;</li>
+          <li>
+            Aucun secret dans git — CI (GitHub Actions) ne reçoit que le code.
+          </li>
+        </ul>
+        <h2 id="6-ressources">6. Ressources</h2>
+        <h3 id="6-1-equipe-1-etudiant">6.1. Équipe (1 étudiant)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rôle</th>
+              <th>Responsabilité</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Johan Polsinelli</strong></td>
+              <td>
+                Toute l'équipe — CLI + backend Django + frontend React + doc +
+                sync + UML · Dev &amp; test autonome en 24 h
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <blockquote>
+          <p>
+            <strong>Note</strong> : l'équipe initiale prévoyait 3 étudiants (CLI
+            Lead, Backend Lead, Frontend Lead). En 2026-12-12, la réalité est un
+            <strong>projet solo à 1 personne</strong> (Johan Polsinelli). Le
+            périmètre n'est pas divisé en silos individuels — le total des
+            livrables est à l'actif de l'équipe solo. Les justifications
+            (commits, fichiers, messages de commit) apparaissent dans le rendu.
+          </p>
+        </blockquote>
+        <h3 id="6-2-outils-equipements">6.2. Outils &amp; équipements</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Catégorie</th>
+              <th>Élément</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Matériel</td>
+              <td>
+                PC / Mac / Linux (Linux par défaut), 8 Go RAM, sandbox Python
+                3.13, Node ≥ 20
+              </td>
+            </tr>
+            <tr>
+              <td>Outils</td>
+              <td>
+                Python 3.13 + stdlib + Faker + supacsv · Django 6 + DRF · React
+                18 + Vite 5 + Tailwind 3 + shadcn/ui · Ruff, ESLint, Prettier,
+                mypy, unittest, pre-commit
+              </td>
+            </tr>
+            <tr>
+              <td>Dépôt</td>
+              <td>1 ZIP local + serveur de l'IUT</td>
+            </tr>
+            <tr>
+              <td>Communication</td>
+              <td>Sessions TD R101, suivi quotidien</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="6-3-donnees-fournies-par-le-professeur">
+          6.3. Données fournies par le professeur
+        </h3>
+        <ul>
+          <li>
+            <code>data/Gxy-z.csv</code> : fichier journalier de tickets
+            <strong>fourni par le professeur</strong> (données réelles), déposé
+            dans <code>data/</code> — ce fichier est
+            <strong>hors périmètre de génération</strong> (fourni, pas généré) ;
+          </li>
+          <li>
+            <strong>En production</strong>, ce fichier est utilisé tel quel
+            (lecture seule) ;
+          </li>
+          <li>
+            <strong>En développement/tests</strong>, l'équipe —
+            <strong>Johan Polsinelli</strong>, seul membre (équipe solo) —
+            génère ses propres données de test via Faker (SF-01) :
+          </li>
+          <li>
+            <code>clean</code> (données saines) pour les tests de non-régression
+            ;
+          </li>
+          <li>
+            <code>ragged</code> (données irrégulières) pour les cas limites du
+            parser ;
+          </li>
+          <li>
+            <code>messy</code> (données sales) pour la détection d'erreurs de
+            formatage ;
+          </li>
+          <li>
+            Le générateur est <strong>déterministe</strong> (même seed +
+            paramètres → mêmes octets) — pas de défauts reproductibles.
+          </li>
+        </ul>
+        <blockquote>
+          <p>
+            <strong>Correction de 2026-12-12</strong> : l'équipe solo est
+            constituée de <strong>Johan Polsinelli seul</strong> — c'est lui qui
+            génère les données de dev/tests (SF-01), pas le professeur. Le
+            professeur ne fournit que son fichier produit
+            (<code>Gxy-z.csv</code>), en prod et hors génération. SF-01 (<code
+              >carrechan gen</code
+            >) ne remplace <strong>pas</strong> le fichier du professeur en
+            production : il produit des données réalistes pour tests et dev.
+          </p>
+        </blockquote>
+        <h2 id="7-delais-et-gouvernance">7. Délais et gouvernance</h2>
+        <h3 id="7-1-planning-24-h">7.1. Planning (24 h)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Fenêtre</th>
+              <th>Livrable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cadrage &amp; setup</td>
+              <td>T0 – 2h</td>
+              <td>CDC validé, structure de dossiers, branches Git</td>
+            </tr>
+            <tr>
+              <td>Fondation CLI</td>
+              <td>2h – 6h</td>
+              <td>Parser RFC 4180, générateur Faker multi-niveaux, tests</td>
+            </tr>
+            <tr>
+              <td>Rapports CLI</td>
+              <td>6h – 12h</td>
+              <td>compta-jour/sem, stock-jour/sem, factures txt+html</td>
+            </tr>
+            <tr>
+              <td>Backend</td>
+              <td>12h – 16h</td>
+              <td>Django/DRF, schéma ORM étendu, endpoints, sync/receive</td>
+            </tr>
+            <tr>
+              <td>Frontend</td>
+              <td>16h – 20h</td>
+              <td>React 18 + Router v7 + shadcn/ui, pages, KPI, sync button</td>
+            </tr>
+            <tr>
+              <td>Intégration &amp; sync</td>
+              <td>20h – 22h</td>
+              <td>CLI → API → web, end-to-end, idempotence</td>
+            </tr>
+            <tr>
+              <td>Qualité, docs, UML</td>
+              <td>22h – 24h</td>
+              <td>Linters CI, README, CDC, compte rendu, UML, ZIP</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="7-2-seances-de-suivi-td-r101">
+          7.2. Séances de suivi (TD R101)
+        </h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Séance</th>
+              <th>Date</th>
+              <th>Thème</th>
+              <th>Livrables</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>S-01</td>
+              <td>avant projet</td>
+              <td>Cadrage et planning</td>
+              <td>CDC validé</td>
+            </tr>
+            <tr>
+              <td>S-02</td>
+              <td>T+6h</td>
+              <td>CLI</td>
+              <td>Tests verts, README init</td>
+            </tr>
+            <tr>
+              <td>S-03</td>
+              <td>T+14h</td>
+              <td>Backend</td>
+              <td>Endpoints testés via curl</td>
+            </tr>
+            <tr>
+              <td>S-04</td>
+              <td>T+22h</td>
+              <td>Web + sync</td>
+              <td>Tableau de bord fonctionnel</td>
+            </tr>
+            <tr>
+              <td>S-05</td>
+              <td>T+24h</td>
+              <td>Rendu</td>
+              <td>ZIP, HTML, compte rendu, validation</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="7-3-gouvernance-et-suivi">7.3. Gouvernance et suivi</h3>
+        <ul>
+          <li>
+            <strong>Point d'avancement quotidien</strong> : un membre du groupe
+            (Johan Polsinelli) présente les indicateurs clés (CLI %, backend %,
+            web %) ;
+          </li>
+          <li><strong>Blocage</strong> : documenté dans le commit log ;</li>
+          <li>
+            <strong>Livraison</strong> au plus tard 24 h après le début — avec
+            le compte rendu HTML déposé sur le serveur de l'IUT.
+          </li>
+        </ul>
+        <h2 id="8-budget-et-couts">8. Budget et coûts</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Poste</th>
+              <th>Coût prévisionnel</th>
+              <th>Justification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Développement (1 étudiant × 24 h)</td>
+              <td><strong>0 €</strong> (ressources étudiantes)</td>
+              <td>Formation IUT, aucune rémunération</td>
+            </tr>
+            <tr>
+              <td>Hébergement</td>
+              <td><strong>0 €</strong> (localhost / serveur IUT)</td>
+              <td>Aucune dépense hors IUT</td>
+            </tr>
+            <tr>
+              <td>Licences</td>
+              <td>
+                <strong>0 €</strong> — Libre (Django, React, Tailwind, Ruff,
+                ESLint, Prettier)
+              </td>
+              <td>Open source, pas de paywall</td>
+            </tr>
+            <tr>
+              <td>Matériel</td>
+              <td><strong>0 €</strong> — postes partagés IUT</td>
+              <td>Déjà disponibles</td>
+            </tr>
+            <tr>
+              <td>Encadrement</td>
+              <td>Sessions TD R101</td>
+              <td>Frais déjà inclus dans la formation</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Suivi budgétaire</strong> : comptage des heures par commits.
+        </p>
+        <blockquote>
+          <p>
+            <strong>Hors périmètre</strong> : déploiement production,
+            facturation facturée aux clients, et modernisation de
+            l'installation.
+          </p>
+        </blockquote>
+        <h2 id="9-criteres-d-evaluation-et-validation">
+          9. Critères d'évaluation et validation
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Critère</th>
+              <th>Pondération</th>
+              <th>Indicateur</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cahier des charges (cadrage &amp; cohérence)</td>
+              <td>10 %</td>
+              <td>CDC signé, cohérent, sans contradiction</td>
+            </tr>
+            <tr>
+              <td>CLI (fonctionnels &amp; qualité)</td>
+              <td>35 %</td>
+              <td>Tests unitaires verts (≥ 50), linters OK, README</td>
+            </tr>
+            <tr>
+              <td>Backend (API &amp; schéma ORM)</td>
+              <td>20 %</td>
+              <td>
+                Endpoints testés, ORM étendu appliqué, SyncRun, idempotence
+              </td>
+            </tr>
+            <tr>
+              <td>Frontend (UX &amp; responsive + DA)</td>
+              <td>20 %</td>
+              <td>≥ 4 pages, shadcn/ui, mobile OK, pas d'erreur JS</td>
+            </tr>
+            <tr>
+              <td>Documentation &amp; livrables</td>
+              <td>10 %</td>
+              <td>README + CDC + compte rendu + UML + ZIP</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>100 %</strong></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="9-1-validation-manuelle">9.1. Validation manuelle</h3>
+        <ul>
+          <li>
+            ✅ <code>python -m unittest discover cli/tests</code> — OK (≥ 50
+            tests)
+          </li>
+          <li>
+            ✅ <code>ruff check cli/</code> — OK +
+            <code>ruff format --check cli/</code> — OK
+          </li>
+          <li>
+            ✅ <code>python3 backend/manage.py check</code> — OK +
+            <code>migrate</code> — OK
+          </li>
+          <li>
+            ✅ <code>npm run build</code> (frontend) — OK +
+            <code>npm run lint</code> — OK + <code>npm run check</code> — OK
+          </li>
+          <li>
+            ✅ <code>curl http://127.0.0.1:8000/api/health/</code> →
+            <code>{"status":"ok"}</code>
+          </li>
+          <li>
+            ✅
+            <code
+              >carrechan sync data/exemple.csv --backend
+              http://127.0.0.1:8000</code
+            >
+            → sync idempotent
+          </li>
+          <li>
+            ✅ <code>curl /api/factures/?day=2026-12-01</code> → factures
+            récupérées
+          </li>
+          <li>✅ <code>python3 -m mypy cli/carrechan_cli</code> — OK</li>
+        </ul>
+        <h2 id="10-risques-et-mesures-d-attenuation">
+          10. Risques et mesures d'atténuation
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Risque</th>
+              <th>Impact</th>
+              <th>Mesure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fichier de tickets non conforme au schéma</td>
+              <td>Élevé</td>
+              <td>
+                CLI en mode tolérant + logs détaillés + mode strict optionnel
+              </td>
+            </tr>
+            <tr>
+              <td>Dépassement des 24 h</td>
+              <td>Élevé</td>
+              <td>
+                Séances de suivi (S-01…S-05), l'effacement à un seuil de qualité
+              </td>
+            </tr>
+            <tr>
+              <td>Backend indisponible</td>
+              <td>Moyen</td>
+              <td>
+                Front en mode « fallback » (affiche les données en démo) +
+                timeout court sur la sync
+              </td>
+            </tr>
+            <tr>
+              <td>Erreur front (JS)</td>
+              <td>Moyen</td>
+              <td>Linters (ESLint) + CI + tests manuels end-to-end (hmr)</td>
+            </tr>
+            <tr>
+              <td>Perte de sync (réseau)</td>
+              <td>Moyen</td>
+              <td>Logs JSONL + checksum + SyncRun pour audit</td>
+            </tr>
+            <tr>
+              <td>Données manquantes (pas de données)</td>
+              <td>Élevé</td>
+              <td>
+                Générateur SF-01 (multi-niveaux) + données du professeur en
+                production
+              </td>
+            </tr>
+            <tr>
+              <td>Dérive des versions (Router, Tailwind, Faker)</td>
+              <td>Moyen</td>
+              <td>
+                Pin des versions au commit ; benchmark documenté dans
+                <code>docs/BENCHMARKS.md</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Faker ne retourne pas le même seed (locale)</td>
+              <td>Bas</td>
+              <td>
+                Faker seedé par instance, vérifié dans
+                <code>test_generator.py</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h2 id="11-annexes">11. Annexes</h2>
+        <h3 id="11-1-definition-du-succes-definition-de-fait">
+          11.1. Définition du succès (définition de « fait »)
+        </h3>
+        <ul>
+          <li>☐ Le CLI traite un CSV en &lt; 2 s et émet factures/rapports</li>
+          <li>
+            ☐ Le backend sert 100 % des endpoints (health, factures, rapports,
+            sync)
+          </li>
+          <li>
+            ☐ Le web affiche 100 % des pages (Accueil, Factures, Rapports, Sync)
+          </li>
+          <li>
+            ☐ L'idempotence de la sync est vérifiée (0 doublon après
+            rechargement)
+          </li>
+          <li>☐ Les tests (≥ 50), linters et la CI sont verts</li>
+          <li>
+            ☐ Le ZIP + l'HTML + <code>auteurs.txt</code> sont déposés sur le
+            serveur de l'IUT
+          </li>
+          <li>
+            ☐ Le <code>.env</code> généré est gitignored et jamais commité
+          </li>
+        </ul>
+        <h3 id="11-2-anciens-criteres-r101-adaptations">
+          11.2. Anciens critères (R101) → adaptations
+        </h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Critère R101 (texte source)</th>
+              <th>Nouvelle stack</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Code en C (GCC + Doxygen)</td>
+              <td>Python CLI + Django/React/Tailwind</td>
+              <td>✅ adapté</td>
+            </tr>
+            <tr>
+              <td>HTML/CSS pur + valid W3C + aucune JS</td>
+              <td>React + Tailwind (Vite)</td>
+              <td>✅ adapté (no JS public, mais React est la cible)</td>
+            </tr>
+            <tr>
+              <td>Doxygen (html/)</td>
+              <td>README.md + CDC + compte rendu HTML</td>
+              <td>✅ adapté</td>
+            </tr>
+            <tr>
+              <td>HTML report déposé sur serveur IUT</td>
+              <td>Same — déposé dans <code>www/s101/</code> (ou équivalent)</td>
+              <td>✅ adapté</td>
+            </tr>
+            <tr>
+              <td>auteurs.txt à la racine</td>
+              <td>
+                auteurs.txt racine + <code>frontend/public/auteurs.txt</code>
+              </td>
+              <td>✅ conservé</td>
+            </tr>
+            <tr>
+              <td>Taille ZIP ≤ 100 Mo</td>
+              <td>≤ 100 Mo (cible 10 Mo)</td>
+              <td>✅ conservé</td>
+            </tr>
+            <tr>
+              <td>Tests, linters, CI</td>
+              <td>➕ ajouté (hors R101)</td>
+              <td>✅</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 id="11-3-glossaire">11.3. Glossaire</h3>
+        <ul>
+          <li>
+            <strong>CSV</strong> : valeurs séparées par virgule, format
+            <code>data/Gxy-z.csv</code> (ou <code>[.csv]</code> generated) ;
+          </li>
+          <li>
+            <strong>checksum</strong> : hachage SHA-256 d'un objet logique
+            (facture/rapport), identique si le contenu est identique ;
+          </li>
+          <li>
+            <strong>upsert</strong> : algorithme d'insertion ou mise à jour par
+            checksum ;
+          </li>
+          <li>
+            <strong>push</strong> : le CLI pousse les objets au backend
+            (sémantique définie en SF-07) ;
+          </li>
+          <li>
+            <strong>RFC 4180</strong> :
+            <a href="https://www.rfc-editor.org/rfc/rfc4180.html"
+              >Common Format and MIME Type for CSV Files</a
+            >
+            ;
+          </li>
+          <li>
+            <strong>shadcn/ui</strong> : bibliothèque de composants React stylée
+            par Radix/Tailwind (style shadcn, composants écrits à la main pour
+            cette DA) ;
+          </li>
+          <li>
+            <strong>HashRouter</strong> : routage basé sur le fragment
+            (<code>#</code>) — SPA statique sans fallback serveur ;
+          </li>
+          <li>
+            <strong>ORM</strong> : Object-Relational Mapping (Django ORM) ;
+          </li>
+          <li>
+            <strong>Faker</strong> : bibliothèque de données synthétiques Python
+            (<code>fr_FR</code> locale — noms fictifs français).
+          </li>
+        </ul>
+        <p>
+          _Document rédigé le 2026-12-12 · version 2.0 · auteur : Johan
+          Polsinelli · projet solo TD R101_
+        </p>
+      </main>
+      <footer class="footer">
+        Cahier des charges — Reprise E.Carrechan · version 1.0 · généré
+        automatiquement depuis CAHIER_DES_CHARGES.md
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+
+# Django
+backend/carrechan.db
+backend/carrechan/db.sqlite3
+.env
+.env.*
+!.env.example
+backend/carrechan/migrations/__pycache__/
+
+# Node / Vite / build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Artefacts de la sync (ne pas committer)
+output/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Artefact de build produit par make zip
+carrechan-v1.0.0.zip

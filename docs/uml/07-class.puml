@@ -1,0 +1,61 @@
+@startuml 07-class
+title Diagramme de classes — Domain model CLI
+
+skinparam class {
+  BackgroundColor #eef2ff
+  BorderColor #6366f1
+  FontColor #0f172a
+}
+skinparam linetype ortho
+
+class Ticket {
+  + date : str
+  + heure : str
+  + caissier : str
+  + client : str
+  + reference : str
+  + designation : str
+  + categorie : str
+  + quantite : int
+  + prix_unitaire : float
+  + montant_ttc : float
+  + ht : float <<property>>
+  + tva : float <<property>>
+  + total_ttc : float <<property>>
+  + iso_week() : str
+}
+
+class ValidationIssue {
+  + row : int
+  + field : str
+  + message : str
+}
+
+class CsvParseError {
+  + issues : list[ValidationIssue]
+  + __str__() : str
+}
+
+class ComptaRapport {
+  + total_ht : float
+  + tva : float
+  + total_ttc : float
+  + par_categorie : list
+  + tickets : int
+}
+
+class Factory {
+  <<static>>
+  + build_factures(tickets) : list[Facture]
+  + compta_jour(tickets) : dict
+  + compta_sem(tickets) : list[dict]
+  + stock_jour(tickets) : dict
+  + stock_sem(tickets) : list[dict]
+}
+
+Ticket "1" ..> "*" ComptaRapport : agrège
+Factory ..> Ticket : lit
+Factory ..> ValidationIssue : produit
+CsvParseError <|-- "parser"
+
+@enduml

@@ -1,0 +1,62 @@
+@startuml 04-components
+title Diagramme de composants — E.Carrechan
+
+skinparam component {
+  BackgroundColor #eef2ff
+  BorderColor #6366f1
+  FontColor #0f172a
+  FontSize 11
+}
+skinparam arrow {
+  Color #64748b
+  FontColor #475569
+  FontSize 10
+}
+
+component "Frontend (React SPA)" as web {
+  component "App" as app
+  component "Pages (Accueil, Factures, Rapports, SyncPage)" as pages
+  component "UI components (shadcn-style)" as ui
+  component "API client (fetch)" as client
+}
+
+component "Backend (Django + DRF)" as api {
+  component "carrechan_api" as api_views
+  component "Models (Facture, Rapport, SyncRun, Client, Produit, ...)" as api_models
+  component "Serializers" as api_serializers
+}
+
+component "CLI Python" as cli {
+  component "Parser (CSV robuste)" as cli_parser
+  component "Compta/Stock" as cli_reports
+  component "Factures" as cli_factures
+  component "Sync (push)" as cli_sync
+  component "Générateur (Faker)" as cli_gen
+}
+
+component "Persistance" as persist {
+  database "SQLite (Django ORM)" as db
+}
+
+component "Données (CSV)" as data {
+  file "Gxy-z.csv (exemples)" as csv_data
+}
+
+web -[hidden]- cli
+pages --> ui
+pages --> client
+pages --> app
+client --> api_views
+api_views --> api_serializers
+api_serializers --> api_models
+api_models --> db
+cli_parser --> cli_reports
+cli_parser --> cli_factures
+cli_reports --> cli_sync
+cli_factures --> cli_sync
+cli_sync --> api_views : "POST /api/sync/receive/"
+cli_gen --> csv_data : "produit"
+csv_data --> cli_parser : "lit"
+cli_parser --> persist : "lecture"
+
+@enduml

@@ -1,0 +1,5 @@
+# Backend E.Carrechan — dépendances
+# Python 3.13 recommandé
+Django>=5.0,<7
+djangorestframework>=3.15,<4
+# django-filter optionnel (non utilisé actuellement)

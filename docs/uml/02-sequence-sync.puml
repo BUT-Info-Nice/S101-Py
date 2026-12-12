@@ -1,0 +1,26 @@
+@startuml 02-sequence-sync
+title Séquence — Synchronisation CLI → API → Web
+
+actor "User" as user
+participant "React SPA" as web
+participant "Django API" as api
+participant "CLI Python" as cli
+database "SQLite" as db
+
+user -> web : Clique « Lancer la synchronisation »
+web -> api : POST /api/sync/trigger/ {file}
+api -> cli : subprocess.Popen("carrechan sync")
+cli -> cli : lire CSV + valider lignes
+cli -> cli : calculer compta/stock/factures
+cli -> api : POST /api/sync/receive/ {factures, rapports}
+api -> db : INSERT (checksum anti-doublon)
+api -> cli : 201 Created (run_id, created, skipped)
+cli -> cli : fermer logs
+user -> web : Recharge la page (GET /api/sync/status/)
+web -> api : GET /api/sync/status/
+api -> db : SELECT SyncRun, Facture, Rapport
+api -> web : JSON {runs, total_factures, total_rapports}
+
+note over api : Anti-doublon : checksum sha256 de la
+note over api : sérialisation canonique (triée, sans espaces)
+@enduml

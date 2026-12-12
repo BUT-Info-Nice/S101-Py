@@ -1,0 +1,47 @@
+@startuml 01-architecture
+title Architecture globale E.Carrechan
+
+skinparam node {
+  BackgroundColor #f8fafc
+  BorderColor #cbd5e1
+  FontColor #0f172a
+  BorderStyle rounded
+  FontSize 11
+}
+skinparam rectangle {
+  BackgroundColor #eef2ff
+  BorderColor #6366f1
+  FontColor #0f172a
+  FontSize 11
+}
+skinparam arrow {
+  Color #64748b
+  FontColor #475569
+}
+skinparam usecase {
+  BackgroundColor #ecfeff
+  BorderColor #06b6d4
+}
+
+node "Environnement" {
+  node "Machine développeur" as dev {
+    rectangle "CLI Python" as cli
+    rectangle "Données (data/)" as data
+    rectangle "Base SQLite" as db
+  }
+  node "Navigateur" as browser {
+    rectangle "React SPA" as web
+  }
+  node "Serveur IUT / production" as server {
+    rectangle "Django + DRF" as api
+  }
+}
+
+data --> cli : "Gxy-z.csv"
+cli --> api : "POST /api/sync/receive/"
+cli --> db : "lecture/écriture (via API)"
+web --> api : "GET /api/*"
+web --> cli : "aucune (indirect via API)"
+server --> db : "Django ORM"
+
+@enduml

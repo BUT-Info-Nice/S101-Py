@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Cahier des charges — Reprise E.Carrechan"
+    />
+    <title>Compte rendu — E.Carrechan</title>
+    <style>
+      :root {
+        --ink: #0f1b2d;
+        --ink-2: #2a3a52;
+        --muted: #5b6b85;
+        --accent: #0b6bcb;
+        --accent-2: #0e8f5a;
+        --bg: #f7f9fc;
+        --card: #ffffff;
+        --line: #e3e8f0;
+        --line-2: #cfd8e6;
+        --warn: #b45309;
+        --ok: #047857;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        background: linear-gradient(
+          180deg,
+          #0b1220 0%,
+          #111c2e 320px,
+          var(--bg) 320px
+        );
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .hero {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 72px 32px 36px;
+        color: #e9eef7;
+      }
+      .hero__kicker {
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: #9fb3d1;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-size: clamp(30px, 4.6vw, 52px);
+        margin: 12px 0 14px;
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .hero__sub {
+        font-size: 18px;
+        color: #c7d3e7;
+        max-width: 60ch;
+      }
+      .hero__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        font-size: 12.5px;
+        color: #dfe7f5;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px 80px;
+      }
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 24px;
+        box-shadow: 0 1px 3px rgba(15, 27, 45, 0.06);
+        margin: 26px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .toc h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        color: var(--ink-2);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .toc ol {
+        margin: 0;
+        padding-left: 20px;
+        columns: 2;
+        column-gap: 36px;
+      }
+      .toc li {
+        margin: 6px 0;
+        break-inside: avoid;
+      }
+      .toc a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 14.5px;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      main.article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 48px 56px 56px;
+        box-shadow: 0 2px 10px rgba(15, 27, 45, 0.06);
+      }
+      main.article h1 {
+        font-size: 26px;
+        line-height: 1.25;
+        margin: 0 0 18px;
+        letter-spacing: -0.01em;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 14px;
+      }
+      main.article h2 {
+        font-size: 23px;
+        margin: 44px 0 14px;
+        padding-top: 6px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      main.article h3 {
+        font-size: 17.5px;
+        margin: 30px 0 10px;
+        color: var(--ink-2);
+      }
+      main.article p {
+        margin: 14px 0;
+      }
+      main.article ul,
+      main.article ol {
+        padding-left: 26px;
+        margin: 12px 0;
+      }
+      main.article li {
+        margin: 6px 0;
+      }
+      main.article blockquote {
+        border-left: 4px solid var(--accent);
+        background: #eef4fc;
+        color: var(--ink-2);
+        margin: 18px 0;
+        padding: 12px 18px;
+        border-radius: 0 10px 10px 0;
+      }
+      main.article .mermaid,
+      main.article pre {
+        background: #0f1728;
+        color: #d4e1f5;
+        padding: 18px 20px;
+        border-radius: 12px;
+        overflow: auto;
+        font-size: 13.5px;
+        line-height: 1.55;
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+      main.article code {
+        background: #eef1f7;
+        color: #123;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      main.article pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+      }
+      main.article table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 22px 0;
+        font-size: 14.5px;
+        overflow: hidden;
+        display: block;
+        max-height: 640px;
+        overflow-y: auto;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      main.article thead th {
+        position: sticky;
+        top: 0;
+        background: linear-gradient(180deg, #0e1b2d, #16233b);
+        color: #eaf0fb;
+        text-align: left;
+        padding: 11px 14px;
+        font-size: 12.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      main.article td,
+      main.article th {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        text-align: left;
+      }
+      main.article tbody tr:nth-child(even) {
+        background: #f4f7fb;
+      }
+      main.article tbody tr:hover {
+        background: #eaf1fa;
+      }
+      main.article small {
+        color: var(--muted);
+      }
+      .footer {
+        text-align: center;
+        color: #98a6c0;
+        font-size: 13px;
+        padding: 30px 0 20px;
+      }
+      @media (max-width: 760px) {
+        main.article {
+          padding: 26px 20px 30px;
+        }
+        .toc ol {
+          columns: 1;
+        }
+        main.article table {
+          font-size: 12.5px;
+        }
+        main.article td,
+        main.article th {
+          padding: 7px 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__kicker">Cahier des charges · Session TD R101</div>
+      <h1>Reprise E.Carrechan</h1>
+      <p class="hero__sub">
+        Restaurer la gestion des comptes, stocks et clients après la panne de la
+        base de données — CLI Python, Django REST, React + Tailwind et feature «
+        sync » dédiée aux factures et aux rapports.
+      </p>
+      <div class="hero__meta">
+        <span class="pill">Stack : Django + React + Tailwind</span>
+        <span class="pill">CLI : Python 3.13</span>
+        <span class="pill">Équipe : 3 étudiants</span>
+        <span class="pill">Autonomie : 24 h</span>
+      </div>
+    </header>
+    <div class="wrap">
+      <nav class="toc" aria-label="Sommaire">
+        <h2>Sommaire</h2>
+        <ol>
+          <li><a href="#1-synthese">1. Synthèse</a></li>
+          <li><a href="#2-realisations">2. Réalisations</a></li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-1-cli-python-3-13">2.1 CLI (Python 3.13)</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-2-backend-django-6-drf">2.2 Backend (Django 6 + DRF)</a>
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-3-frontend-react-18-vite-5-router-v7-tailwind-3"
+              >2.3 Frontend (React 18 + Vite 5 + Router v7 + Tailwind 3)</a
+            >
+          </li>
+          <li style="margin-left: 18px; font-size: 12.5px">
+            <a href="#2-4-documentation-et-livrables"
+              >2.4 Documentation et livrables</a
+            >
+          </li>
+          <li>
+            <a href="#3-verifications-effectuees"
+              >3. Vérifications effectuées</a
+            >
+          </li>
+          <li><a href="#4-risques-ouvertures">4. Risques / ouvertures</a></li>
+          <li><a href="#5-livrables-deposes">5. Livrables déposés</a></li>
+        </ol>
+      </nav>
+      <main class="article">
+        <h1 id="compte-rendu-e-carrechan">Compte rendu — E.Carrechan</h1>
+        <blockquote>
+          <p>
+            <strong
+              >Groupe G1C · Johan Polsinelli · TD R101 · Session 24 h</strong
+            >
+            Rendu final du projet : Reprise temporaire des opérations après la
+            panne de la base de données.
+          </p>
+        </blockquote>
+        <h2 id="1-synthese">1. Synthèse</h2>
+        <p>
+          Le projet <strong>E.Carrechan</strong> permet de
+          <strong>reconstruire, en quelques secondes</strong>, les bilans
+          comptables et sorties de stock, les factures et la vue consolidée des
+          équipes, à partir des seuls fichiers journaliers de tickets de caisse.
+          L'architecture à trois couches (CLI Python · Django/DRF + SQLite ·
+          React 18 + Router v7 + Tailwind + shadcn/ui) a été entièrement
+          réalisée et validée.
+        </p>
+        <p>
+          <strong>Verdict</strong> : ✅ Livrable fonctionnel, ≥ 50 tests
+          unitaires verts, linters propres, CI GitHub Actions configurée, ZIP
+          prêt au dépot.
+        </p>
+        <h2 id="2-realisations">2. Réalisations</h2>
+        <h3 id="2-1-cli-python-3-13">2.1 CLI (Python 3.13)</h3>
+        <ul>
+          <li>
+            ✅ <strong>Générateur de données</strong> —
+            <code
+              >carrechan gen --file … --days N --seed 42 --level
+              clean|ragged|messy --delimiter ,|;|\t|\|</code
+            >
+            (Faker fr_FR, déterministe) ;
+          </li>
+          <li>
+            ✅ <strong>Parser CSV robuste</strong> — auto-détection du
+            séparateur, BOM tolerated, RFC 4180 quoting, validation
+            date/heure/quantité/prix/TTC (≥ 30 tests) ;
+          </li>
+          <li>
+            ✅ <strong>compta-jour / compta-sem</strong> — totaux HT/TTC par
+            catégorie, top références ;
+          </li>
+          <li>
+            ✅ <strong>stock-jour / stock-sem</strong> — sorties de stock par
+            référence ;
+          </li>
+          <li>
+            ✅ <strong>factures</strong> — txt + html + index.json + checksum
+            sha256 ;
+          </li>
+          <li>
+            ✅ <strong>sync</strong> — push HTTP vers le backend (idempotent) ;
+          </li>
+          <li>
+            ✅ <strong>53 tests unitaires</strong> (unittest) — parser,
+            generator, reports, factures, sync.
+          </li>
+        </ul>
+        <h3 id="2-2-backend-django-6-drf">2.2 Backend (Django 6 + DRF)</h3>
+        <ul>
+          <li>
+            ✅ <strong>ORM étendu</strong> — <code>Facture</code>,
+            <code>Rapport</code>, <code>SyncRun</code> + <code>Client</code>,
+            <code>Produit</code>, <code>FactureLigne</code>,
+            <code>Caissier</code>, <code>Stock</code>,
+            <code>MouvementStock</code>, <code>JournalComptable</code> ;
+          </li>
+          <li>
+            ✅ <strong>API REST</strong> — health, factures (filtre/pagination),
+            rapports, sync status, sync receive (idempotent), sync trigger
+            (subprocess) ;
+          </li>
+          <li>
+            ✅ <strong>.env chargé</strong> —
+            <code>tools/generate-env.sh</code> produit
+            <code>.env</code> gitignored (chmod 600) ; priorité os.environ &gt;
+            .env &gt; défaut ;
+          </li>
+          <li>
+            ✅ <strong>Idempotence</strong> — upsert par checksum sha256 (prévu
+            pour production).
+          </li>
+        </ul>
+        <h3 id="2-3-frontend-react-18-vite-5-router-v7-tailwind-3">
+          2.3 Frontend (React 18 + Vite 5 + Router v7 + Tailwind 3)
+        </h3>
+        <ul>
+          <li>
+            ✅ <strong>Design system shadcn/ui</strong> — tokens HSL,
+            <code>Button</code> (6 variantes × 4 sizes), <code>Card</code> (6
+            sub), <code>Badge</code> (7 variants), <code>Input</code>,
+            <code>Skeleton</code>, <code>Table</code> (8 parts),
+            <code>EmptyState</code>, <code>ErrorNotice</code>,
+            <code>PageHeader</code>, <code>KpiCard</code>,
+            <code>StatusBadge</code>, <code>BarChart</code> ;
+          </li>
+          <li>
+            ✅ <strong>4 pages</strong> — Accueil (KPI), Factures (recherche +
+            pagination en URL), Rapports (filtré par type en URL + chart), Sync
+            (historique + trigger + KPI) ;
+          </li>
+          <li>
+            ✅ <strong>URL-state</strong> — <code>useSearchParams</code> natif,
+            <code>replace</code> pour recherche, <code>push</code> pour
+            navigation, pagination reset à filtre ;
+          </li>
+          <li>
+            ✅ <strong>HashRouter</strong> — SPA statique sans fallback serveur
+            (IUT server) ;
+          </li>
+          <li>
+            ✅ <strong>Responsive</strong> — sidebar desktop / hamburger mobile
+            ;
+          </li>
+          <li>✅ <strong>CI</strong> — build, lint, format.</li>
+        </ul>
+        <h3 id="2-4-documentation-et-livrables">
+          2.4 Documentation et livrables
+        </h3>
+        <ul>
+          <li>
+            ✅ <code>CAHIER_DES_CHARGES.md</code> + HTML autonome (généré par
+            <code>tools/md2html.py</code>) ;
+          </li>
+          <li>✅ <code>README.md</code> complet ;</li>
+          <li>
+            ✅ <code>docs/ARCHITECTURE.md</code> (pipeline + ORM + Router) ;
+          </li>
+          <li>
+            ✅ <code>docs/BENCHMARKS.md</code> (Router v7 vs TanStack Router +
+            useSearchParams vs nuqs) ;
+          </li>
+          <li>✅ <code>docs/DEPLOYMENT.md</code> (.env vars, déploiement) ;</li>
+          <li>
+            ✅ <code>docs/uml/</code> — 8 diagrammes PlantUML (architecture,
+            séquence sync, ERD, composants, déploiement, activité sync, classe,
+            séquence validation) + architecture.svg ;
+          </li>
+          <li>
+            ✅ <code>frontend/DESIGN.md</code> (tokens HSL + composants + DA) ;
+          </li>
+          <li>✅ <code>auteurs.txt</code> (Johan Polsinelli — G1C) ;</li>
+          <li>
+            ✅ <code>Makefile</code> (install, data, test, lint, mypy, migrate,
+            backend, frontend, sync, build, clean) ;
+          </li>
+          <li>✅ <code>.env</code> gitignored ;</li>
+          <li>✅ CI GitHub Actions (lint + test + build).</li>
+        </ul>
+        <h2 id="3-verifications-effectuees">3. Vérifications effectuées</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Vérification</th>
+              <th>Résultat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>python -m unittest discover cli/tests</code></td>
+              <td>✅ 53/53</td>
+            </tr>
+            <tr>
+              <td>
+                <code>ruff check cli/</code> + <code>ruff format --check</code>
+              </td>
+              <td>✅ 0 erreur</td>
+            </tr>
+            <tr>
+              <td><code>python3 -m mypy cli/carrechan_cli</code></td>
+              <td>✅ 0 issue</td>
+            </tr>
+            <tr>
+              <td><code>python3 backend/manage.py check</code></td>
+              <td>✅ 0 erreur</td>
+            </tr>
+            <tr>
+              <td><code>python3 backend/manage.py migrate</code></td>
+              <td>✅ toutes migrations appliquées</td>
+            </tr>
+            <tr>
+              <td><code>curl /api/health/</code></td>
+              <td>✅ <code>{"status":"ok"}</code></td>
+            </tr>
+            <tr>
+              <td><code>npm run build</code> (frontend)</td>
+              <td>✅ dist/ produit</td>
+            </tr>
+            <tr>
+              <td><code>npm run lint</code> (frontend)</td>
+              <td>✅ 0 erreur</td>
+            </tr>
+            <tr>
+              <td><code>npm run format:check</code> (frontend)</td>
+              <td>✅ 100 % conforme</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2 id="4-risques-ouvertures">4. Risques / ouvertures</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Sujet</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Auth web (AllowAny)</td>
+              <td>Ouvert — à renforcer en production</td>
+            </tr>
+            <tr>
+              <td>Authentification admin</td>
+              <td>Non réalisée (hors périmètre)</td>
+            </tr>
+            <tr>
+              <td>Production déployée</td>
+              <td>Hors périmètre (documentation seulement)</td>
+            </tr>
+            <tr>
+              <td>Déroulement réel (nginx + Gunicorn)</td>
+              <td>
+                Documenté (<code>docs/DEPLOYMENT.md</code> +
+                <code>05-deployment.puml</code>)
+              </td>
+            </tr>
+            <tr>
+              <td>ORM étendu utilisé en prod</td>
+              <td>
+                Tables créées par migration ; utilisation web incomplète (CDC
+                §5.11)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h2 id="5-livrables-deposes">5. Livrables déposés</h2>
+        <ol>
+          <li>
+            <code>carrechan-v1.0.0.zip</code> — l'arborescence git-tracked
+            complète (code, docs, HTML, tests — ~0,2 Mo, ≤ 100 Mo) ;
+          </li>
+          <li>
+            <code>CAHIER_DES_CHARGES.html</code> — CDC autonome (sans JS) — prêt
+            au dépôt ;
+          </li>
+          <li>
+            <code>COMPTE_RENDU.html</code> — compte rendu HTML autonome (sans
+            JS) — prêt au dépôt ;
+          </li>
+          <li><code>auteurs.txt</code> — G1C / Johan Polsinelli ;</li>
+          <li><code>frontend/dist/</code> — SPA buildable statiquement ;</li>
+          <li>
+            <code>docs/uml/architecture.svg</code> — architecture statique.
+          </li>
+        </ol>
+        <p>
+          _Document de compte rendu · rédigé le 2026-12-12 · auteur : Johan
+          Polsinelli_
+        </p>
+      </main>
+      <footer class="footer">
+        Cahier des charges — Reprise E.Carrechan · version 1.0 · généré
+        automatiquement depuis CAHIER_DES_CHARGES.md
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+[project]
+name = "carrechan-cli"
+version = "1.0.0"
+description = "CLI E.Carrechan — reprise après la panne de base de données (compta, stocks, factures, sync)"
+authors = [
+    { name = "Équipe E.Carrechan" },
+]
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []  # stdlib uniquement
+
+[project.optional-dependencies]
+dev = ["ruff>=0.7", "mypy>=1.10"]
+
+[project.scripts]
+carrechan = "carrechan_cli.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["carrechan_cli*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "S", "C90", "B"]
+ignore = ["S101", "S310"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.ruff.lint.per-file-ignores]
+# Les templates HTML contiennent des lignes longues par nature
+"carrechan_cli/factures.py" = ["E501"]
+"carrechan_cli/html_report.py" = ["E501"]
+"carrechan_cli/sync.py" = ["S110"]

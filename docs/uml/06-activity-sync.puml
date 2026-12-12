@@ -1,0 +1,33 @@
+@startuml 06-activity-sync
+title Activité — Flux de synchronisation
+
+start
+
+:L'utilisateur clique « Lancer la synchronisation »
+ sur la page /sync;
+:React appelle POST /api/sync/trigger/ {file: "data/exemple.csv"};
+:Django lance subprocess (sys.executable -m carrechan_cli sync data/exemple.csv);
+
+fork
+  :CLI lit le CSV;
+  :Validation des lignes (tolérant);
+  :Calcul compta-jour / compta-sem;
+  :Calcul stock-jour / stock-sem;
+  :Calcul factures;
+  :Serialisation canonique;
+  :POST /api/sync/receive/;
+  :Django : upsert par checksum;
+  forkagain
+  :React affiche /api/sync/status/;
+end fork
+
+:Message de succès sur la page /sync;
+stop
+
+note right
+  Anti-doublon : sha256 de la
+  sérialisation canonique (sortée
+  JSON triée par clés, sans espaces)
+end note
+
+@enduml

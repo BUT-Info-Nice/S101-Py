@@ -1,0 +1,51 @@
+@startuml 05-deployment
+title Diagramme de déploiement — E.Carrechan
+
+skinparam node {
+  BackgroundColor #f8fafc
+  BorderColor #94a3b8
+  FontColor #0f172a
+  BorderStyle rounded
+}
+skinparam server {
+  BackgroundColor #eef2ff
+  BorderColor #6366f1
+  FontColor #0f172a
+}
+skinparam database {
+  BackgroundColor #ecfeff
+  BorderColor #06b6d4
+  FontColor #0f172a
+}
+skinparam arrow {
+  Color #64748b
+  FontSize 10
+}
+
+node "Développeur local" as dev {
+  node "WSL / Linux" as localhost {
+    component "React SPA (Vite)" as web
+    component "Backend Django (runserver)" as api
+    database "SQLite" as db_local
+  }
+}
+
+node "Serveur IUT (déploiement)" as iut {
+  node "Linux (LAMP/NGINX)" as server {
+    component "Nginx (SPA + API)" as nginx
+    component "uWSGI/Gunicorn + Django" as prod_api
+    database "SQLite (/var/www/.../db.sqlite3)" as db_prod
+  }
+}
+
+node "Navigateur" as browser {
+  component "React SPA" as browser_ui
+}
+
+browser_ui --> nginx : "HTTPS"
+nginx --> prod_api : "proxy_pass"
+nginx --> db_prod : "lecture (via ORM)"
+prod_api --> db_prod
+db_local --> nginx : "FRAPURE: copié par deploy"
+
+@enduml

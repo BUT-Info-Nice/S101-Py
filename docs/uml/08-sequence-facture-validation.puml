@@ -1,0 +1,24 @@
+@startuml 08-sequence-facture-validation
+title Séquence — Validation ligne de CSV
+
+actor "User" as user
+participant "CLI" as cli
+participant "Parser" as parser
+participant "Validation" as validate
+
+user -> cli : commande (compta-jour data/file.csv)
+cli -> parser : parse_tickets(path)
+
+par for chaque ligne
+  parser -> validate : _parse_row(raw, line_no)
+  validate -> validate : regex date/heure
+  validate -> validate : int(quantite), float(prix, ttC)
+  validate -> validate : cohérence TTC ≠ recalculé?
+  validate --> parser : Ticket | None + issues[]
+end
+
+parser --> cli : (tickets, issues)
+cli -> cli : synthèse + sortie console
+cli --> user : rapports + issues
+
+@enduml

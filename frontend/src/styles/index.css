@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+ * Design System E.Carrechan — shadcn/ui (tokens OKLCH-inspired, light theme)
+ * Tokens :--background --foreground --card --popover --primary ...
+ * Radius : 0.375rem default (6px)
+ * Font   : Inter (fallback système)
+ * -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 246 100% 66%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 246 85% 58%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --secondary-hover: 210 40% 92%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 161 75% 31%;
+    --success-foreground: 160 60% 14%;
+    --success-soft: 152 60% 90%;
+
+    --warning: 38 92% 45%;
+    --warning-foreground: 38 92% 22%;
+    --warning-soft: 48 100% 92%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 246 100% 66%;
+
+    --radius: 0.375rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.55;
+    background-image:
+      radial-gradient(
+        900px 420px at 8% -8%,
+        rgba(83, 58, 255, 0.06) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        760px 380px at 96% 0%,
+        rgba(6, 182, 212, 0.05) 0%,
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+    color: hsl(var(--foreground));
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.35);
+    border-radius: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Divers — utilitaires de la DA
+ * -------------------------------------------------------------------------- */
+@layer components {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .fade-up {
+    animation: fadeUp 0.4s ease-out both;
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .bar-grow {
+    animation: barGrow 0.8s ease-out both;
+  }
+  @keyframes barGrow {
+    from {
+      width: 0%;
+    }
+  }
+
+  .pulse-dot {
+    animation: pulseDot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.78);
+    }
+  }
+}
