@@ -1,5 +1,5 @@
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
 /** Combine classes safely — shadcn convention. */
 export function cn(...inputs) {
@@ -8,21 +8,21 @@ export function cn(...inputs) {
 
 export const money = (n) => {
   const v = Number(n);
-  if (!Number.isFinite(v)) return "—";
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
+  if (!Number.isFinite(v)) return '—';
+  return new Intl.NumberFormat('fr-FR', {
+    style: 'currency',
+    currency: 'EUR',
   }).format(v);
 };
 
 export function formatTime(iso) {
-  if (!iso) return "—";
+  if (!iso) return '—';
   try {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString("fr-FR", {
-      dateStyle: "medium",
-      timeStyle: "short",
+    return d.toLocaleString('fr-FR', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
     });
   } catch {
     return iso;

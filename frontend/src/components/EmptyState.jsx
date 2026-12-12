@@ -1,13 +1,7 @@
-import { Button } from "./ui";
+import { Button } from './ui';
 
 /** État « vide » réutilisable — message + action optionnelle. */
-export default function EmptyState({
-  title,
-  description,
-  actionLabel,
-  onAction,
-  icon,
-}) {
+export default function EmptyState({ title, description, actionLabel, onAction, icon }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center">
       <div
@@ -28,11 +22,7 @@ export default function EmptyState({
         )}
       </div>
       <h3 className="mt-4 text-base font-semibold text-foreground">{title}</h3>
-      {description && (
-        <p className="mt-1 max-w-md text-sm text-muted-foreground">
-          {description}
-        </p>
-      )}
+      {description && <p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p>}
       {actionLabel && onAction && (
         <Button className="mt-5" onClick={onAction}>
           {actionLabel}

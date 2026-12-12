@@ -1,16 +1,10 @@
-import { cn } from "../lib/utils";
+import { cn } from '../lib/utils';
 
 /** Logo SVG — maison en toit pointu : carre-chan (« dalle » + extension). */
 export default function BrandMark({ className, size = 28, withText = false }) {
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <svg
-        viewBox="0 0 32 32"
-        width={size}
-        height={size}
-        aria-hidden="true"
-        className="shrink-0"
-      >
+    <span className={cn('inline-flex items-center gap-2', className)}>
+      <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" className="shrink-0">
         <rect
           x="2"
           y="14"
