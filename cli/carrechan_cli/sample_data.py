@@ -320,7 +320,15 @@ def _ligne_messy(ctx: _Ctx, rng, date: str, catalogue) -> dict:
     return ligne
 
 
-def _build_rows(ctx: _Ctx, seed: int, days: int, start_date: str, rows_per_day: int, level: str, catalogue):
+def _build_rows(
+    ctx: _Ctx,
+    seed: int,
+    days: int,
+    start_date: str,
+    rows_per_day: int,
+    level: str,
+    catalogue,
+):
     import random
 
     rng = random.Random(seed + 7919)  # noqa: S311 — données fictives, pas crypto
