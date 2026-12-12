@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { api } from "../api/client";
-import StatusBadge from "../components/StatusBadge";
-import PageHeader from "../components/PageHeader";
-import ErrorNotice from "../components/ErrorNotice";
-import { Button, Card, Skeleton } from "../components/ui";
-import { formatTime } from "../lib/utils";
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { api } from '../api/client';
+import StatusBadge from '../components/StatusBadge';
+import PageHeader from '../components/PageHeader';
+import ErrorNotice from '../components/ErrorNotice';
+import { Button, Card, Skeleton } from '../components/ui';
+import { formatTime } from '../lib/utils';
 
 /**
  * Page Sync — feature phare "sync".
@@ -24,7 +24,7 @@ export default function SyncPage() {
       setStatus(data);
       setError(null);
     } catch (err) {
-      setError("Backend indisponible : " + err.message);
+      setError('Backend indisponible : ' + err.message);
     }
   }, []);
 
@@ -38,13 +38,13 @@ export default function SyncPage() {
     setBusy(true);
     setMessage(null);
     try {
-      await api.syncTrigger("data/exemple.csv");
+      await api.syncTrigger('data/exemple.csv');
       setMessage(
-        "Synchronisation déclenchée en arrière-plan — vérifiez le compteur, quelques secondes…",
+        'Synchronisation déclenchée en arrière-plan — vérifiez le compteur, quelques secondes…',
       );
       setTimeout(load, 6000);
     } catch (err) {
-      setMessage("Échec du trigger : " + err.message);
+      setMessage('Échec du trigger : ' + err.message);
     } finally {
       setBusy(false);
     }
@@ -65,20 +65,13 @@ export default function SyncPage() {
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className={`h-4 w-4 ${busy ? "animate-spin" : ""}`}
+              className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`}
               aria-hidden="true"
             >
-              <path
-                d="M4 11a8 8 0 0 1 14.3-3.4M20 13a8 8 0 0 1-14.3 3.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M18 3v4h-4M6 21v-4h4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <path d="M4 11a8 8 0 0 1 14.3-3.4M20 13a8 8 0 0 1-14.3 3.4" strokeLinecap="round" />
+              <path d="M18 3v4h-4M6 21v-4h4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            {busy ? "Déclenchement…" : "Lancer la synchronisation"}
+            {busy ? 'Déclenchement…' : 'Lancer la synchronisation'}
           </Button>
         }
       />
@@ -99,19 +92,19 @@ export default function SyncPage() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi
           label="Runs enregistrés"
-          value={status ? String(status.total_runs ?? 0) : "—"}
+          value={status ? String(status.total_runs ?? 0) : '—'}
           hint="total historique"
           loading={!status}
         />
         <Kpi
           label="Factures en base"
-          value={status ? String(status.total_factures ?? 0) : "—"}
+          value={status ? String(status.total_factures ?? 0) : '—'}
           hint="après sync"
           loading={!status}
         />
         <Kpi
           label="Rapports en base"
-          value={status ? String(status.total_rapports ?? 0) : "—"}
+          value={status ? String(status.total_rapports ?? 0) : '—'}
           hint="compta + stock"
           loading={!status}
         />
@@ -119,16 +112,16 @@ export default function SyncPage() {
           label="Dernière run"
           value={
             lastRun
-              ? lastRun.status === "success"
-                ? "✓ Succès"
-                : lastRun.status === "error"
-                  ? "✗ Échec"
+              ? lastRun.status === 'success'
+                ? '✓ Succès'
+                : lastRun.status === 'error'
+                  ? '✗ Échec'
                   : String(lastRun.status)
-              : "—"
+              : '—'
           }
-          hint={lastRun ? formatTime(lastRun.started_at) : "aucune run"}
+          hint={lastRun ? formatTime(lastRun.started_at) : 'aucune run'}
           loading={!status}
-          badge={<StatusBadge status={lastRun?.status ?? "idle"} />}
+          badge={<StatusBadge status={lastRun?.status ?? 'idle'} />}
         />
       </section>
 
@@ -136,19 +129,14 @@ export default function SyncPage() {
       {lastRun && (
         <Card className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-bold tracking-tight text-foreground">
-              Dernier run
-            </h2>
+            <h2 className="text-lg font-bold tracking-tight text-foreground">Dernier run</h2>
             <StatusBadge status={lastRun.status} />
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             <Detail label="Démarrée" value={formatTime(lastRun.started_at)} />
-            <Detail
-              label="Objets envoyés"
-              value={String(lastRun.items_envoyes ?? 0)}
-            />
-            <Detail label="Source" value={lastRun.source ?? "cli"} />
-            <Detail label="Message" value={lastRun.message ?? "—"} />
+            <Detail label="Objets envoyés" value={String(lastRun.items_envoyes ?? 0)} />
+            <Detail label="Source" value={lastRun.source ?? 'cli'} />
+            <Detail label="Message" value={lastRun.message ?? '—'} />
           </dl>
           {lastRun.details && (
             <div className="mt-4 rounded-lg bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
@@ -163,9 +151,7 @@ export default function SyncPage() {
 
       {/* Historique */}
       <Card className="p-5">
-        <h2 className="text-lg font-bold tracking-tight text-foreground">
-          Historique des runs
-        </h2>
+        <h2 className="text-lg font-bold tracking-tight text-foreground">Historique des runs</h2>
         {!status || (status.runs || []).length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">
             Aucune synchronisation enregistrée pour le moment.
@@ -173,19 +159,14 @@ export default function SyncPage() {
         ) : (
           <ul className="mt-3 divide-y divide-border">
             {(status.runs || []).map((run) => (
-              <li
-                key={run.id}
-                className="flex items-center justify-between gap-3 py-2.5 text-sm"
-              >
+              <li key={run.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <div className="min-w-0">
                   <p className="truncate text-foreground">
-                    <span className="font-mono text-xs text-muted-foreground">
-                      run #{run.id}
-                    </span>{" "}
-                    · <span>{formatTime(run.started_at)}</span>
+                    <span className="font-mono text-xs text-muted-foreground">run #{run.id}</span> ·{' '}
+                    <span>{formatTime(run.started_at)}</span>
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {run.message || "—"} · {run.items_envoyes ?? 0} objet(s)
+                    {run.message || '—'} · {run.items_envoyes ?? 0} objet(s)
                   </p>
                 </div>
                 <StatusBadge status={run.status} />
@@ -196,40 +177,37 @@ export default function SyncPage() {
       </Card>
 
       <Card className="p-5">
-        <h3 className="text-base font-bold tracking-tight text-foreground">
-          Comment ça marche ?
-        </h3>
+        <h3 className="text-base font-bold tracking-tight text-foreground">Comment ça marche ?</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-muted-foreground">
           <li>
-            <strong>Lecture</strong> — le CLI lit{" "}
+            <strong>Lecture</strong> — le CLI lit{' '}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
               data/*.csv
-            </code>{" "}
+            </code>{' '}
             et valide chaque ligne.
           </li>
           <li>
-            <strong>Calcul</strong> — compta-jour/sem, stock-jour/sem et
-            factures (txt + html).
+            <strong>Calcul</strong> — compta-jour/sem, stock-jour/sem et factures (txt + html).
           </li>
           <li>
-            <strong>Push</strong> —{" "}
+            <strong>Push</strong> —{' '}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
               POST /api/sync/receive/
-            </code>{" "}
+            </code>{' '}
             ; chaque objet est dédupliqué par checksum sha256.
           </li>
           <li>
-            <strong>Web</strong> — cette page affiche l'état ; cliquer sur «
-            Lancer la synchronisation » relance le CLI en arrière-plan.
+            <strong>Web</strong> — cette page affiche l'état ; cliquer sur « Lancer la
+            synchronisation » relance le CLI en arrière-plan.
           </li>
         </ol>
       </Card>
 
       <div className="flex flex-wrap gap-3">
-        <Button variant="outline" onClick={() => navigate("/factures")}>
+        <Button variant="outline" onClick={() => navigate('/factures')}>
           Voir les factures →
         </Button>
-        <Button variant="outline" onClick={() => navigate("/rapports")}>
+        <Button variant="outline" onClick={() => navigate('/rapports')}>
           Voir les rapports →
         </Button>
       </div>

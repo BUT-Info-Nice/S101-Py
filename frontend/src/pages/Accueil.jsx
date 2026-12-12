@@ -1,20 +1,13 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { api, asResults } from "../api/client";
-import KpiCard from "../components/KpiCard";
-import StatusBadge from "../components/StatusBadge";
-import PageHeader from "../components/PageHeader";
-import ErrorNotice from "../components/ErrorNotice";
-import BrandMark from "../components/BrandMark";
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  Skeleton,
-} from "../components/ui";
-import { money, formatTime } from "../lib/utils";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { api, asResults } from '../api/client';
+import KpiCard from '../components/KpiCard';
+import StatusBadge from '../components/StatusBadge';
+import PageHeader from '../components/PageHeader';
+import ErrorNotice from '../components/ErrorNotice';
+import BrandMark from '../components/BrandMark';
+import { Button, Card, CardHeader, CardTitle, CardContent, Skeleton } from '../components/ui';
+import { money, formatTime } from '../lib/utils';
 
 /**
  * Page d'accueil — KPIs consolidés (TTC, factures, rapports, sync) + navigation rapide.
@@ -38,21 +31,17 @@ export default function Accueil() {
         api.syncStatus(),
       ]);
       if (cancelled) return;
-      const factures =
-        facturesR.status === "fulfilled" ? asResults(facturesR.value) : [];
-      const rapports =
-        rapportsR.status === "fulfilled" ? asResults(rapportsR.value) : [];
-      const status = statusR.status === "fulfilled" ? statusR.value : null;
-      const failed = [facturesR, rapportsR, statusR].some(
-        (r) => r.status === "rejected",
-      );
+      const factures = facturesR.status === 'fulfilled' ? asResults(facturesR.value) : [];
+      const rapports = rapportsR.status === 'fulfilled' ? asResults(rapportsR.value) : [];
+      const status = statusR.status === 'fulfilled' ? statusR.value : null;
+      const failed = [facturesR, rapportsR, statusR].some((r) => r.status === 'rejected');
       setState({
         loading: false,
         factures,
         rapports,
         status,
         error: failed
-          ? "Certains endpoints sont indisponibles — vérifiez que le backend est démarré (make backend)."
+          ? 'Certains endpoints sont indisponibles — vérifiez que le backend est démarré (make backend).'
           : null,
       });
     })();
@@ -63,8 +52,7 @@ export default function Accueil() {
 
   const today = new Date().toISOString().slice(0, 10);
   const facturesJour = state.factures.filter((f) => f.date === today);
-  const totalTtc = (list) =>
-    list.reduce((s, f) => s + Number(f.total_ttc ?? 0), 0);
+  const totalTtc = (list) => list.reduce((s, f) => s + Number(f.total_ttc ?? 0), 0);
   const totalTtcJour = totalTtc(facturesJour);
   const lastRun = state.status?.last_run;
 
@@ -88,12 +76,11 @@ export default function Accueil() {
             La grande surface E.Carrechan fonctionne à nouveau.
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
-            Comptes, stocks et factures sont reconstruits à partir des fichiers
-            journaliers de tickets. Cette interface donne une vue d'ensemble
-            fiable de la reprise.
+            Comptes, stocks et factures sont reconstruits à partir des fichiers journaliers de
+            tickets. Cette interface donne une vue d'ensemble fiable de la reprise.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Button onClick={() => navigate("/sync")} size="lg">
+            <Button onClick={() => navigate('/sync')} size="lg">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -102,23 +89,12 @@ export default function Accueil() {
                 className="h-4 w-4"
                 aria-hidden="true"
               >
-                <path
-                  d="M4 11a8 8 0 0 1 14.3-3.4M20 13a8 8 0 0 1-14.3 3.4"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M18 3v4h-4M6 21v-4h4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M4 11a8 8 0 0 1 14.3-3.4M20 13a8 8 0 0 1-14.3 3.4" strokeLinecap="round" />
+                <path d="M18 3v4h-4M6 21v-4h4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               Lancer la synchronisation
             </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={() => navigate("/factures")}
-            >
+            <Button variant="secondary" size="lg" onClick={() => navigate('/factures')}>
               Voir les factures →
             </Button>
           </div>
@@ -153,11 +129,11 @@ export default function Accueil() {
         />
         <KpiCard
           label="Dernière synchronisation"
-          value={lastRun ? lastRun.status : "—"}
+          value={lastRun ? lastRun.status : '—'}
           hint={
             lastRun
               ? `${lastRun.items_envoyes} objet(s) · ${formatTime(lastRun.started_at)}`
-              : "aucune sync enregistrée"
+              : 'aucune sync enregistrée'
           }
           loading={state.loading}
         />
@@ -170,7 +146,7 @@ export default function Accueil() {
             <CardTitle>Derniers rapports</CardTitle>
             <button
               className="text-sm font-medium text-primary hover:underline"
-              onClick={() => navigate("/rapports")}
+              onClick={() => navigate('/rapports')}
             >
               Tout voir →
             </button>
@@ -189,15 +165,12 @@ export default function Accueil() {
             ) : (
               <ul className="divide-y divide-border">
                 {state.rapports.slice(0, 5).map((r) => (
-                  <li
-                    key={r.id}
-                    className="flex items-center justify-between gap-3 py-2.5 text-sm"
-                  >
+                  <li key={r.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                     <span className="truncate text-foreground">
                       {r.titre || `${r.type} — ${r.periode}`}
                     </span>
                     <span className="shrink-0 text-xs uppercase tracking-wider text-muted-foreground">
-                      {r.type?.replace("_", " ")}
+                      {r.type?.replace('_', ' ')}
                     </span>
                   </li>
                 ))}
@@ -218,23 +191,16 @@ export default function Accueil() {
                 ))}
               </div>
             ) : state.factures.length === 0 ? (
-              <p className="py-4 text-sm text-muted-foreground">
-                Aucune facture. Lancez la sync.
-              </p>
+              <p className="py-4 text-sm text-muted-foreground">Aucune facture. Lancez la sync.</p>
             ) : (
               <ul className="divide-y divide-border">
                 {state.factures.slice(0, 4).map((f) => (
-                  <li
-                    key={f.id}
-                    className="flex items-center justify-between gap-3 py-2.5 text-sm"
-                  >
+                  <li key={f.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                     <div className="min-w-0">
                       <p className="truncate font-mono text-xs font-semibold text-foreground">
                         {f.numero}
                       </p>
-                      <p className="text-xs text-muted-foreground">
-                        {f.client}
-                      </p>
+                      <p className="text-xs text-muted-foreground">{f.client}</p>
                     </div>
                     <span className="shrink-0 font-mono text-sm tabular-nums text-foreground">
                       {money(f.total_ttc)}
@@ -248,10 +214,10 @@ export default function Accueil() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Button variant="outline" onClick={() => navigate("/rapports")}>
+        <Button variant="outline" onClick={() => navigate('/rapports')}>
           Voir les rapports →
         </Button>
-        <Button variant="outline" onClick={() => navigate("/sync")}>
+        <Button variant="outline" onClick={() => navigate('/sync')}>
           Voir la synchronisation →
         </Button>
       </div>

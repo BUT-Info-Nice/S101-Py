@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { api, asResults } from "../api/client";
-import StatusBadge from "../components/StatusBadge";
-import PageHeader from "../components/PageHeader";
-import ErrorNotice from "../components/ErrorNotice";
-import EmptyState from "../components/EmptyState";
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { api, asResults } from '../api/client';
+import StatusBadge from '../components/StatusBadge';
+import PageHeader from '../components/PageHeader';
+import ErrorNotice from '../components/ErrorNotice';
+import EmptyState from '../components/EmptyState';
 import {
   Button,
   Card,
@@ -15,8 +15,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
-} from "../components/ui";
-import { money } from "../lib/utils";
+} from '../components/ui';
+import { money } from '../lib/utils';
 
 const PAGE_SIZE = 12;
 
@@ -27,9 +27,9 @@ const PAGE_SIZE = 12;
  */
 export default function Factures() {
   const [params, setParams] = useSearchParams();
-  const search = params.get("search") ?? "";
-  const day = params.get("day") ?? "";
-  const page = Math.max(1, Number(params.get("page") ?? "1") || 1);
+  const search = params.get('search') ?? '';
+  const day = params.get('day') ?? '';
+  const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
 
   const [state, setState] = useState({
     loading: true,
@@ -51,7 +51,7 @@ export default function Factures() {
         setState({
           loading: false,
           factures: [],
-          error: "Backend indisponible : " + err.message,
+          error: 'Backend indisponible : ' + err.message,
         });
       }
     })();
@@ -71,10 +71,10 @@ export default function Factures() {
       if (day && f.date !== day) return false;
       if (!q) return true;
       return (
-        String(f.numero ?? "")
+        String(f.numero ?? '')
           .toLowerCase()
           .includes(q) ||
-        String(f.client ?? "")
+        String(f.client ?? '')
           .toLowerCase()
           .includes(q)
       );
@@ -83,32 +83,29 @@ export default function Factures() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
-  const pageItems = filtered.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE,
-  );
+  const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const totalTtc = filtered.reduce((s, f) => s + Number(f.total_ttc ?? 0), 0);
 
   const setSearch = (value) => {
     const next = new URLSearchParams(params);
-    if (value) next.set("search", value);
-    else next.delete("search");
-    next.set("page", "1");
+    if (value) next.set('search', value);
+    else next.delete('search');
+    next.set('page', '1');
     setParams(next, { replace: true });
   };
 
   const setDay = (value) => {
     const next = new URLSearchParams(params);
-    if (value) next.set("day", value);
-    else next.delete("day");
-    next.set("page", "1");
+    if (value) next.set('day', value);
+    else next.delete('day');
+    next.set('page', '1');
     setParams(next);
   };
 
   const setPage = (n) => {
     const next = new URLSearchParams(params);
-    if (n <= 1) next.delete("page");
-    else next.set("page", String(n));
+    if (n <= 1) next.delete('page');
+    else next.set('page', String(n));
     setParams(next);
   };
 
@@ -120,8 +117,8 @@ export default function Factures() {
         description={`${filtered.length} facture(s) affichée(s) · total TTC ${money(totalTtc)} · page ${safePage}/${totalPages}`}
         actions={
           <StatusBadge
-            status={filtered.length ? "success" : "idle"}
-            label={filtered.length ? "Données synchronisées" : "Aucune donnée"}
+            status={filtered.length ? 'success' : 'idle'}
+            label={filtered.length ? 'Données synchronisées' : 'Aucune donnée'}
           />
         }
       />
@@ -163,9 +160,7 @@ export default function Factures() {
         </select>
       </Card>
 
-      {state.error && (
-        <ErrorNotice title="Backend indisponible">{state.error}</ErrorNotice>
-      )}
+      {state.error && <ErrorNotice title="Backend indisponible">{state.error}</ErrorNotice>}
 
       {state.loading ? (
         <Card className="p-8 text-center text-muted-foreground animate-pulse">
@@ -191,20 +186,10 @@ export default function Factures() {
               </TableHeader>
               <TableBody>
                 {pageItems.map((f) => (
-                  <TableRow
-                    key={f.id}
-                    onClick={() => setSelected(f)}
-                    className="cursor-pointer"
-                  >
-                    <TableCell className="font-mono text-xs font-semibold">
-                      {f.numero}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {f.date}
-                    </TableCell>
-                    <TableCell className="max-w-[240px] truncate">
-                      {f.client}
-                    </TableCell>
+                  <TableRow key={f.id} onClick={() => setSelected(f)} className="cursor-pointer">
+                    <TableCell className="font-mono text-xs font-semibold">{f.numero}</TableCell>
+                    <TableCell className="text-muted-foreground">{f.date}</TableCell>
+                    <TableCell className="max-w-[240px] truncate">{f.client}</TableCell>
                     <TableCell className="text-right font-mono tabular-nums font-medium text-foreground">
                       {money(f.total_ttc)}
                     </TableCell>
@@ -219,14 +204,10 @@ export default function Factures() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <nav
-              className="flex items-center justify-between gap-3"
-              aria-label="Pagination"
-            >
+            <nav className="flex items-center justify-between gap-3" aria-label="Pagination">
               <p className="text-sm text-muted-foreground">
-                Page{" "}
-                <span className="font-medium text-foreground">{safePage}</span>{" "}
-                sur {totalPages} — {filtered.length} facture(s)
+                Page <span className="font-medium text-foreground">{safePage}</span> sur{' '}
+                {totalPages} — {filtered.length} facture(s)
               </p>
               <div className="flex gap-2">
                 <Button
@@ -302,12 +283,8 @@ export default function Factures() {
                       className="flex items-center justify-between gap-3 rounded-md bg-secondary px-3 py-2.5 text-sm"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-foreground">
-                          {l.designation}
-                        </p>
-                        <p className="font-mono text-xs text-muted-foreground">
-                          {l.reference}
-                        </p>
+                        <p className="truncate text-foreground">{l.designation}</p>
+                        <p className="font-mono text-xs text-muted-foreground">{l.reference}</p>
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="font-mono text-foreground tabular-nums">
@@ -343,8 +320,8 @@ export default function Factures() {
                 </div>
 
                 <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-                  Source : {selected.source_file} · checksum{" "}
-                  {String(selected.checksum || "").slice(0, 16)}…
+                  Source : {selected.source_file} · checksum{' '}
+                  {String(selected.checksum || '').slice(0, 16)}…
                 </p>
               </aside>
             </div>

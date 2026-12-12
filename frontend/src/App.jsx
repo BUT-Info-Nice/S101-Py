@@ -1,9 +1,9 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
-import Layout from "./components/Layout";
-import Accueil from "./pages/Accueil";
-import Factures from "./pages/Factures";
-import Rapports from "./pages/Rapports";
-import SyncPage from "./pages/SyncPage";
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Accueil from './pages/Accueil';
+import Factures from './pages/Factures';
+import Rapports from './pages/Rapports';
+import SyncPage from './pages/SyncPage';
 
 export default function App() {
   // Choix : HashRouter — SPA statique écrite pour servir sur une IUT/serveur

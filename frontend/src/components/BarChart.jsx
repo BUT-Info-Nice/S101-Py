@@ -1,12 +1,10 @@
-import { clamp01, money } from "../lib/utils";
+import { clamp01, money } from '../lib/utils';
 
 /** BarChart CSS pur — barre horizontale par catégorie. */
 export default function BarChart({ rows, format = money }) {
   if (!rows || rows.length === 0) {
     return (
-      <p className="py-8 text-center text-sm text-muted-foreground">
-        Aucune donnée à afficher.
-      </p>
+      <p className="py-8 text-center text-sm text-muted-foreground">Aucune donnée à afficher.</p>
     );
   }
   const max = Math.max(...rows.map((r) => r.value), 1);
@@ -16,15 +14,9 @@ export default function BarChart({ rows, format = money }) {
       {rows.map((r) => {
         const pct = Math.round(clamp01(r.value / max) * 100);
         return (
-          <div
-            key={r.label}
-            role="listitem"
-            title={`${r.label} : ${r.display ?? r.value}`}
-          >
+          <div key={r.label} role="listitem" title={`${r.label} : ${r.display ?? r.value}`}>
             <div className="mb-1.5 flex items-baseline justify-between gap-3 text-xs sm:text-sm">
-              <span className="truncate font-medium text-foreground">
-                {r.label}
-              </span>
+              <span className="truncate font-medium text-foreground">{r.label}</span>
               <span className="shrink-0 font-mono text-muted-foreground tabular-nums">
                 {r.display ?? r.value}
               </span>

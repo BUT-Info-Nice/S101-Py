@@ -1,19 +1,15 @@
-import { Badge } from "./ui";
+import { Badge } from './ui';
 
 /** Bandeau d'erreur / d'alerte (rouge ou ambre). */
-export default function ErrorNotice({
-  tone = "error",
-  title = "Erreur",
-  children,
-}) {
-  const isError = tone === "error";
+export default function ErrorNotice({ tone = 'error', title = 'Erreur', children }) {
+  const isError = tone === 'error';
   return (
     <div
       role="alert"
       className={
         isError
-          ? "flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
-          : "flex items-start gap-3 rounded-lg border border-warning/30 bg-warning-soft/40 p-4 text-sm text-warning-foreground"
+          ? 'flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive'
+          : 'flex items-start gap-3 rounded-lg border border-warning/30 bg-warning-soft/40 p-4 text-sm text-warning-foreground'
       }
     >
       <svg

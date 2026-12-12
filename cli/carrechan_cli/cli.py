@@ -176,6 +176,7 @@ def cmd_gen(args: argparse.Namespace) -> int:
         level=args.level,
         delimiter="\\t" if args.delimiter == "\\t" else args.delimiter,
         rows_per_day=args.rows_per_day,
+        catalogue=args.catalogue,
     )
     print(f"✓ {total} lignes écrites dans {args.file}", file=sys.stderr)
     _log_file(f"gen: {total} lignes → {args.file} ({args.level})")
@@ -331,6 +332,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     g.add_argument(
         "--rows-per-day", type=int, default=32, help="Longueur moyenne/jour (défaut: 32)"
+    )
+    g.add_argument(
+        "--catalogue",
+        choices=["mixte", "alimentaire"],
+        default="mixte",
+        help="Catalogue produits (défaut: mixte). 'alimentaire' = entreprises alimentaires",
     )
     g.set_defaults(func=cmd_gen)
 
