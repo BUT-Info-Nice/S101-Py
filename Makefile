@@ -20,6 +20,11 @@ data-ragged: ## Données irrégulières (test parser)
 data-messy: ## Données sales (test parseur robuste)
 	PYTHONPATH=cli $(PY) -m carrechan_cli gen --file data/messy.csv --days 7 --seed 42 --level messy
 
+data-alimentaire: ## Données complètes « entreprises alimentaires » (catalogue alimentaire)
+	PYTHONPATH=cli $(PY) -m carrechan_cli gen --file data/entreprises_alimentaires.csv --days 120 --seed 42 --level clean --catalogue alimentaire --rows-per-day 40
+	PYTHONPATH=cli $(PY) -m carrechan_cli gen --file data/entreprises_alimentaires_ragged.csv --days 30 --seed 7 --level ragged --delimiter ";" --catalogue alimentaire --rows-per-day 36
+	PYTHONPATH=cli $(PY) -m carrechan_cli gen --file data/entreprises_alimentaires_messy.csv --days 30 --seed 7 --level messy --catalogue alimentaire --rows-per-day 36
+
 env: ## Génère un .env local (gitignored)
 	bash tools/generate-env.sh
 
